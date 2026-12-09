@@ -1,0 +1,18 @@
+{
+  "name": "Aniket Parida — Software Developer & Data Science Portfolio",
+  "short_name": "Aniket Parida",
+  "description": "Personal portfolio of Aniket Parida, Computer Science and Engineering (Data Science) student at DRIEMS University and Software Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/photo1.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
