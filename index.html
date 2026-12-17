@@ -165,8 +165,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Commissioner:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@500&family=Source+Code+Pro:wght@500&display=swap"
     rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script>document.documentElement.classList.add('loader-active');</script>
+  <noscript><style>#portfolio-loader-root{display:none!important;}</style></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.15.1/devicon.min.css" media="print"
     onload="this.media='all'">
   <noscript>
@@ -1708,10 +1711,283 @@
         text-align: center;
       }
     }
+
+    /* =====================================================================
+       3D CINEMATIC LOADING SCREEN (ISOLATED SCOPE)
+       ===================================================================== */
+    html.loader-active,
+    html.loader-active body {
+      overflow: hidden !important;
+    }
+
+    #portfolio-loader-root {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #0B0B0D;
+      color: #F4F4F6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 24px;
+      font-family: 'Commissioner', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: opacity 850ms cubic-bezier(0.76, 0, 0.24, 1), transform 850ms cubic-bezier(0.76, 0, 0.24, 1);
+      cursor: default;
+    }
+
+    @media (min-width: 768px) {
+      #portfolio-loader-root {
+        padding: 32px;
+      }
+    }
+
+    #portfolio-loader-root.is-exiting {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #portfolio-loader-root *,
+    #portfolio-loader-root *::before,
+    #portfolio-loader-root *::after {
+      box-sizing: border-box;
+    }
+
+    #portfolio-loader-root .loader-architectural-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(244, 244, 246, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 244, 246, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+    }
+
+    #portfolio-loader-root .loader-perimeter {
+      position: fixed;
+      inset: 16px;
+      z-index: 10;
+      pointer-events: none;
+      border: 1px solid rgba(36, 36, 42, 0.4);
+    }
+
+    @media (min-width: 768px) {
+      #portfolio-loader-root .loader-perimeter {
+        inset: 24px;
+      }
+    }
+
+    #portfolio-loader-root #webgl-scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    #portfolio-loader-root .loader-header {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 896px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 8px 0;
+    }
+
+    #portfolio-loader-root .loader-label-sm {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 1.2px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: #9A9AA6;
+    }
+
+    #portfolio-loader-root .loader-spacer {
+      position: relative;
+      z-index: 10;
+      flex: 1 1 0%;
+      width: 100%;
+      min-height: 200px;
+    }
+
+    @media (min-width: 768px) {
+      #portfolio-loader-root .loader-spacer {
+        min-height: 280px;
+      }
+    }
+
+    #portfolio-loader-root .loader-bottom {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 576px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      padding-bottom: 16px;
+    }
+
+    @keyframes loaderWordReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loaderTrackSettle {
+      from {
+        letter-spacing: 0.03em;
+      }
+      to {
+        letter-spacing: -0.02em;
+      }
+    }
+
+    #portfolio-loader-root .loader-headline {
+      font-family: 'Schibsted Grotesk', sans-serif;
+      font-size: 26px;
+      line-height: 34px;
+      letter-spacing: -0.4px;
+      font-weight: 500;
+      color: #F4F4F6;
+      text-wrap: balance;
+      margin: 0;
+      animation: loaderTrackSettle 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @media (min-width: 768px) {
+      #portfolio-loader-root .loader-headline {
+        font-size: 40px;
+        line-height: 48px;
+        letter-spacing: -0.8px;
+      }
+    }
+
+    #portfolio-loader-root .loader-reveal-word {
+      display: inline-block;
+      animation: loaderWordReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    #portfolio-loader-root .loader-progress-wrap {
+      width: 100%;
+      max-width: 448px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #portfolio-loader-root .loader-telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    #portfolio-loader-root .loader-percent {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 13px;
+      line-height: 18px;
+      letter-spacing: 0.8px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: #F4F4F6;
+    }
+
+    #portfolio-loader-root .loader-track {
+      width: 100%;
+      height: 1px;
+      background: #24242A;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #portfolio-loader-root .loader-bar {
+      height: 100%;
+      width: 100%;
+      background: #FF5E1A;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #portfolio-loader-root .loader-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #portfolio-loader-root,
+      #portfolio-loader-root .loader-reveal-word,
+      #portfolio-loader-root .loader-headline {
+        animation: none !important;
+        transition: opacity 250ms ease !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- 3D CINEMATIC LOADING SCREEN -->
+  <div id="portfolio-loader-root" role="status" aria-live="polite" aria-label="Loading Aniket's Portfolio">
+    <div aria-hidden="true" class="loader-architectural-grid"></div>
+    <div aria-hidden="true" class="loader-perimeter"></div>
+    <canvas id="webgl-scene" aria-hidden="true"></canvas>
+
+    <div class="loader-header">
+      <span class="loader-label-sm">ANIKET</span>
+      <span class="loader-label-sm">PORTFOLIO // 2026</span>
+    </div>
+
+    <div aria-hidden="true" class="loader-spacer"></div>
+
+    <div class="loader-bottom">
+      <h1 id="loader-headline" class="loader-headline">Taking you to Aniket&#39;s Portfolio</h1>
+
+      <div id="loader-progress-container" class="loader-progress-wrap">
+        <div class="loader-telemetry">
+          <span id="loader-status" class="loader-label-sm">INITIALIZING SCENE</span>
+          <span id="loader-percent" class="loader-percent">000%</span>
+        </div>
+
+        <div class="loader-track">
+          <div id="loader-bar" class="loader-bar"></div>
+        </div>
+
+        <progress id="loader-native-progress" value="0" max="100" aria-label="Loading Aniket's Portfolio" class="loader-sr-only">0%</progress>
+      </div>
+    </div>
+  </div>
 
   <!-- LIQUID GLASS REFRACTION & CHROMATIC ABERRATION SVG FILTER -->
   <svg aria-hidden="true" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden;">
@@ -2460,6 +2736,483 @@
         document.addEventListener('DOMContentLoaded', buildDisplacementMap);
       } else {
         buildDisplacementMap();
+      }
+    })();
+
+    // 3D CINEMATIC LOADING SCREEN CONTROLLER
+    (function () {
+      'use strict';
+
+      class PortfolioScene3D {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.rafId = null;
+          this.isDisposed = false;
+          this.isExiting = false;
+          this.isFallback = false;
+          this.pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+          this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.clock = typeof THREE !== 'undefined' ? new THREE.Clock() : null;
+
+          if (typeof THREE === 'undefined' || !this.initWebGL()) {
+            this.isFallback = true;
+            return;
+          }
+
+          this.bindEvents();
+          this.animate();
+        }
+
+        initWebGL() {
+          try {
+            var width = window.innerWidth || 1280;
+            var height = window.innerHeight || 720;
+
+            this.renderer = new THREE.WebGLRenderer({
+              canvas: this.canvas,
+              antialias: true,
+              alpha: true,
+              powerPreference: 'high-performance'
+            });
+            this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            this.renderer.setSize(width, height, false);
+            this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            this.renderer.toneMappingExposure = 1.25;
+            this.renderer.shadowMap.enabled = true;
+            this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+            this.scene = new THREE.Scene();
+
+            this.camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+            this.camera.position.set(0, 0.45, 7.2);
+
+            this.buildEnvironment();
+            this.buildLights();
+            this.buildSculpture();
+            this.updateResponsiveScale();
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        buildEnvironment() {
+          var pmremGenerator = new THREE.PMREMGenerator(this.renderer);
+          pmremGenerator.compileEquirectangularShader();
+
+          var envScene = new THREE.Scene();
+          envScene.background = new THREE.Color(0x0b0b0d);
+
+          var topPanel = new THREE.Mesh(
+            new THREE.PlaneGeometry(14, 14),
+            new THREE.MeshBasicMaterial({ color: 0xe6eaf2, side: THREE.DoubleSide })
+          );
+          topPanel.position.set(0, 8, 0);
+          topPanel.rotation.x = Math.PI / 2;
+          envScene.add(topPanel);
+
+          var sideStrip = new THREE.Mesh(
+            new THREE.PlaneGeometry(4, 12),
+            new THREE.MeshBasicMaterial({ color: 0xb8c0d0, side: THREE.DoubleSide })
+          );
+          sideStrip.position.set(-8, 1, 3);
+          sideStrip.lookAt(0, 0, 0);
+          envScene.add(sideStrip);
+
+          var orangeStrip = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.4, 10),
+            new THREE.MeshBasicMaterial({ color: 0xff5e1a, side: THREE.DoubleSide })
+          );
+          orangeStrip.position.set(7.5, -1.5, -2.5);
+          orangeStrip.lookAt(0, 0, 0);
+          envScene.add(orangeStrip);
+
+          this.envRenderTarget = pmremGenerator.fromScene(envScene, 0.035);
+          this.scene.environment = this.envRenderTarget.texture;
+          pmremGenerator.dispose();
+        }
+
+        buildLights() {
+          var ambient = new THREE.AmbientLight(0x18181c, 0.9);
+          this.scene.add(ambient);
+
+          var keyLight = new THREE.SpotLight(0xf4f6fa, 3.2, 25, Math.PI / 5, 0.65, 1.2);
+          keyLight.position.set(4.5, 6.5, 5.0);
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.width = 1024;
+          keyLight.shadow.mapSize.height = 1024;
+          keyLight.shadow.bias = -0.0005;
+          this.scene.add(keyLight);
+
+          var rimLight = new THREE.PointLight(0xff5e1a, 2.6, 14, 1.8);
+          rimLight.position.set(-3.6, -1.2, -2.6);
+          this.scene.add(rimLight);
+
+          var fillLight = new THREE.DirectionalLight(0x7c8699, 0.85);
+          fillLight.position.set(-4, 2, 4);
+          this.scene.add(fillLight);
+        }
+
+        buildSculpture() {
+          this.rig = new THREE.Group();
+          this.rig.position.y = 0.65;
+          this.scene.add(this.rig);
+
+          var outerGeo = new THREE.IcosahedronGeometry(1.32, 0);
+          var glassShellMat = new THREE.MeshPhysicalMaterial({
+            color: 0x18181f,
+            metalness: 0.2,
+            roughness: 0.05,
+            transparent: true,
+            opacity: 0.28,
+            depthWrite: false,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.04,
+            reflectivity: 1.0,
+            envMapIntensity: 2.4
+          });
+          this.outerMesh = new THREE.Mesh(outerGeo, glassShellMat);
+          this.rig.add(this.outerMesh);
+
+          var outerEdges = new THREE.EdgesGeometry(outerGeo);
+          var outerLineMat = new THREE.LineBasicMaterial({
+            color: 0x8e95a5,
+            transparent: true,
+            opacity: 0.55
+          });
+          this.outerWire = new THREE.LineSegments(outerEdges, outerLineMat);
+          this.outerMesh.add(this.outerWire);
+
+          var innerGeo = new THREE.OctahedronGeometry(0.84, 0);
+          var chromeCoreMat = new THREE.MeshPhysicalMaterial({
+            color: 0x2a2b34,
+            metalness: 0.96,
+            roughness: 0.12,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.06,
+            envMapIntensity: 2.2
+          });
+          this.innerMesh = new THREE.Mesh(innerGeo, chromeCoreMat);
+          this.innerMesh.castShadow = true;
+          this.innerMesh.receiveShadow = true;
+          this.rig.add(this.innerMesh);
+
+          var innerEdges = new THREE.EdgesGeometry(innerGeo);
+          var orangeEdgeMat = new THREE.LineBasicMaterial({
+            color: 0xff5e1a,
+            transparent: true,
+            opacity: 0.92
+          });
+          this.innerEdges = new THREE.LineSegments(innerEdges, orangeEdgeMat);
+          this.innerMesh.add(this.innerEdges);
+
+          var ringGeo = new THREE.TorusGeometry(1.68, 0.012, 16, 128);
+          var ringMat = new THREE.MeshStandardMaterial({
+            color: 0xff5e1a,
+            emissive: 0xff5e1a,
+            emissiveIntensity: 0.65,
+            metalness: 0.8,
+            roughness: 0.2
+          });
+          this.orbitalRing = new THREE.Mesh(ringGeo, ringMat);
+          this.orbitalRing.rotation.x = Math.PI * 0.38;
+          this.orbitalRing.rotation.y = Math.PI * 0.15;
+          this.rig.add(this.orbitalRing);
+
+          var gimbalGeo = new THREE.TorusGeometry(1.86, 0.008, 16, 128);
+          var gimbalMat = new THREE.MeshStandardMaterial({
+            color: 0x4b4d5a,
+            metalness: 0.9,
+            roughness: 0.25
+          });
+          this.gimbalRing = new THREE.Mesh(gimbalGeo, gimbalMat);
+          this.gimbalRing.rotation.x = -Math.PI * 0.28;
+          this.gimbalRing.rotation.z = Math.PI * 0.22;
+          this.rig.add(this.gimbalRing);
+
+          var floorGeo = new THREE.PlaneGeometry(18, 18);
+          var floorMat = new THREE.ShadowMaterial({ opacity: 0.45 });
+          this.floor = new THREE.Mesh(floorGeo, floorMat);
+          this.floor.rotation.x = -Math.PI / 2;
+          this.floor.position.y = -1.65;
+          this.floor.receiveShadow = true;
+          this.scene.add(this.floor);
+        }
+
+        updateResponsiveScale() {
+          if (!this.rig || !this.camera) return;
+          var w = window.innerWidth || 1280;
+          if (w < 640) {
+            this.rig.scale.setScalar(0.52);
+            this.rig.position.y = 0.62;
+          } else if (w < 1024) {
+            this.rig.scale.setScalar(0.72);
+            this.rig.position.y = 0.64;
+          } else {
+            this.rig.scale.setScalar(0.85);
+            this.rig.position.y = 0.65;
+          }
+        }
+
+        bindEvents() {
+          var self = this;
+          this.onResize = function () {
+            if (self.isDisposed) return;
+            var w = window.innerWidth || 1280;
+            var h = window.innerHeight || 720;
+            self.camera.aspect = w / h;
+            self.camera.updateProjectionMatrix();
+            self.renderer.setSize(w, h, false);
+            self.updateResponsiveScale();
+          };
+
+          this.onPointerMove = function (e) {
+            var point = e.touches && e.touches[0] ? e.touches[0] : e;
+            self.pointer.targetX = ((point.clientX / (window.innerWidth || 1)) - 0.5) * 2;
+            self.pointer.targetY = ((point.clientY / (window.innerHeight || 1)) - 0.5) * 2;
+          };
+
+          window.addEventListener('resize', this.onResize, { passive: true });
+          window.addEventListener('mousemove', this.onPointerMove, { passive: true });
+          window.addEventListener('touchmove', this.onPointerMove, { passive: true });
+        }
+
+        animate() {
+          if (this.isDisposed) return;
+          var self = this;
+          this.rafId = requestAnimationFrame(function () { self.animate(); });
+
+          var elapsed = this.clock ? this.clock.getElapsedTime() : 0;
+
+          if (!this.reducedMotion) {
+            this.pointer.x += (this.pointer.targetX - this.pointer.x) * 0.045;
+            this.pointer.y += (this.pointer.targetY - this.pointer.y) * 0.045;
+
+            var targetCamX = this.pointer.x * 0.42;
+            var targetCamY = 0.45 - this.pointer.y * 0.25;
+            this.camera.position.x += (targetCamX - this.camera.position.x) * 0.05;
+            this.camera.position.y += (targetCamY - this.camera.position.y) * 0.05;
+            this.camera.lookAt(0, 0.25, 0);
+
+            if (this.outerMesh && this.innerMesh && this.orbitalRing && this.gimbalRing) {
+              this.outerMesh.rotation.y = elapsed * 0.22;
+              this.outerMesh.rotation.x = Math.sin(elapsed * 0.35) * 0.14;
+
+              this.innerMesh.rotation.y = -elapsed * 0.34;
+              this.innerMesh.rotation.z = elapsed * 0.18;
+
+              this.orbitalRing.rotation.z = elapsed * 0.28;
+              this.gimbalRing.rotation.y = -elapsed * 0.19;
+
+              this.rig.position.y += Math.sin(elapsed * 1.1) * 0.0012;
+            }
+          }
+
+          if (this.isExiting && this.camera.position.z > 4.8) {
+            this.camera.position.z -= 0.04;
+          }
+
+          this.renderer.render(this.scene, this.camera);
+        }
+
+        triggerExit() {
+          this.isExiting = true;
+        }
+
+        dispose() {
+          this.isDisposed = true;
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+          if (this.onResize) window.removeEventListener('resize', this.onResize);
+          if (this.onPointerMove) {
+            window.removeEventListener('mousemove', this.onPointerMove);
+            window.removeEventListener('touchmove', this.onPointerMove);
+          }
+          if (this.scene) {
+            this.scene.traverse(function (obj) {
+              if (obj.geometry) obj.geometry.dispose();
+              if (obj.material) {
+                if (Array.isArray(obj.material)) {
+                  obj.material.forEach(function (m) { m.dispose(); });
+                } else {
+                  obj.material.dispose();
+                }
+              }
+            });
+          }
+          if (this.envRenderTarget) this.envRenderTarget.dispose();
+          if (this.renderer) this.renderer.dispose();
+        }
+      }
+
+      class PortfolioLoaderController {
+        constructor(scene3D) {
+          this.scene3D = scene3D;
+          this.rootEl = document.getElementById('portfolio-loader-root');
+          this.headlineEl = document.getElementById('loader-headline');
+          this.statusEl = document.getElementById('loader-status');
+          this.percentEl = document.getElementById('loader-percent');
+          this.barEl = document.getElementById('loader-bar');
+          this.nativeProgressEl = document.getElementById('loader-native-progress');
+
+          this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.progress = 0;
+          this.rafId = null;
+          this.hasExited = false;
+          this.docLoaded = document.readyState === 'complete';
+          this.fontsReady = false;
+
+          this.states = [
+            { threshold: 0, label: 'INITIALIZING SCENE' },
+            { threshold: 28, label: 'COMPILING SHADERS' },
+            { threshold: 64, label: 'CALIBRATING OPTICS' },
+            { threshold: 100, label: 'READY' }
+          ];
+
+          this.prepareHeadlineReveal();
+          this.trackReadiness();
+          this.start();
+        }
+
+        prepareHeadlineReveal() {
+          if (!this.headlineEl || this.reducedMotion) return;
+          var text = this.headlineEl.textContent.trim();
+          var words = text.split(' ');
+          this.headlineEl.textContent = '';
+
+          words.forEach(function (word, index) {
+            var span = document.createElement('span');
+            span.textContent = word;
+            span.className = 'loader-reveal-word';
+            span.style.animationDelay = (index * 70) + 'ms';
+            this.headlineEl.appendChild(span);
+            if (index < words.length - 1) {
+              this.headlineEl.appendChild(document.createTextNode(' '));
+            }
+          }, this);
+        }
+
+        trackReadiness() {
+          var self = this;
+          if (!this.docLoaded) {
+            window.addEventListener('load', function () {
+              self.docLoaded = true;
+            }, { once: true });
+          }
+
+          if (document.fonts && document.fonts.ready) {
+            Promise.race([
+              document.fonts.ready,
+              new Promise(function (resolve) { setTimeout(resolve, 1800); })
+            ]).then(function () {
+              self.fontsReady = true;
+            });
+          } else {
+            this.fontsReady = true;
+          }
+
+          // Hard safety fallback: never trap the user if an external asset stalls
+          setTimeout(function () {
+            self.docLoaded = true;
+            self.fontsReady = true;
+            if (!self.hasExited) self.finishAndExit();
+          }, 4200);
+        }
+
+        start() {
+          var self = this;
+          this.progress = 0;
+          this.updateUI(0);
+
+          var startTime = performance.now();
+          var minDuration = this.reducedMotion ? 550 : 2100;
+
+          function tick(now) {
+            if (self.hasExited) return;
+            var elapsed = now - startTime;
+            var raw = Math.min(elapsed / minDuration, 1);
+            var eased = 1 - Math.pow(1 - raw, 3);
+            var isReady = self.docLoaded && self.fontsReady;
+
+            var target = Math.round(eased * (isReady ? 100 : 92));
+            if (target > self.progress) {
+              self.progress = target;
+              self.updateUI(self.progress);
+            }
+
+            if (raw >= 1 && isReady) {
+              self.finishAndExit();
+              return;
+            }
+
+            self.rafId = requestAnimationFrame(tick);
+          }
+
+          this.rafId = requestAnimationFrame(tick);
+        }
+
+        updateUI(value) {
+          var clamped = Math.max(0, Math.min(100, value));
+          var formatted = String(clamped).padStart(3, '0') + '%';
+
+          if (this.percentEl) this.percentEl.textContent = formatted;
+          if (this.barEl) this.barEl.style.transform = 'scaleX(' + (clamped / 100) + ')';
+          if (this.nativeProgressEl) this.nativeProgressEl.value = clamped;
+
+          if (this.statusEl) {
+            var activeLabel = this.states[0].label;
+            for (var i = 0; i < this.states.length; i++) {
+              if (clamped >= this.states[i].threshold) {
+                activeLabel = this.states[i].label;
+              }
+            }
+            if (this.statusEl.textContent !== activeLabel) {
+              this.statusEl.textContent = activeLabel;
+            }
+          }
+        }
+
+        finishAndExit() {
+          if (this.hasExited) return;
+          this.hasExited = true;
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+
+          this.updateUI(100);
+          window.dispatchEvent(new CustomEvent('portfolio:loaded'));
+
+          var self = this;
+          var holdMs = this.reducedMotion ? 120 : 260;
+          var exitMs = this.reducedMotion ? 260 : 850;
+
+          setTimeout(function () {
+            if (self.scene3D) self.scene3D.triggerExit();
+            if (self.rootEl) self.rootEl.classList.add('is-exiting');
+            document.documentElement.classList.remove('loader-active');
+
+            setTimeout(function () {
+              if (self.scene3D) self.scene3D.dispose();
+              if (self.rootEl && self.rootEl.parentNode) {
+                self.rootEl.parentNode.removeChild(self.rootEl);
+              }
+              window.dispatchEvent(new CustomEvent('portfolio:ready'));
+            }, exitMs);
+          }, holdMs);
+        }
+      }
+
+      function initLoader() {
+        var canvas = document.getElementById('webgl-scene');
+        if (!canvas) {
+          document.documentElement.classList.remove('loader-active');
+          return;
+        }
+        var scene3D = new PortfolioScene3D(canvas);
+        new PortfolioLoaderController(scene3D);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLoader);
+      } else {
+        initLoader();
       }
     })();
 
