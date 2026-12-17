@@ -165,11 +165,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Commissioner:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@500&family=Source+Code+Pro:wght@500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Cormorant+Garamond:wght@500&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script>document.documentElement.classList.add('loader-active');</script>
-  <noscript><style>#portfolio-loader-root{display:none!important;}</style></noscript>
+  <noscript><style>#cinema-root{display:none!important;}</style></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.15.1/devicon.min.css" media="print"
     onload="this.media='all'">
   <noscript>
@@ -204,7 +205,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 104px;
     }
 
     body {
@@ -361,343 +362,188 @@
       flex-shrink: 0;
     }
 
-    /* PANDA CURSOR */
-    body {
-      cursor: none !important;
-    }
-
-    #panda-cursor {
+    /* FLOATING LIQUID GLASS CAPSULE NAVBAR */
+    .capsule-nav {
       position: fixed;
-      pointer-events: none;
-      z-index: 99999;
-      font-size: 28px;
-      line-height: 1;
-      opacity: 0;
-      transform: translate(-50%, -50%);
-      transition: transform 0.08s ease, opacity 0.15s ease;
-      will-change: transform, left, top;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      body {
-        cursor: auto !important;
-      }
-
-      #panda-cursor {
-        display: none !important;
-      }
-    }
-
-    #panda-cursor.clicking {
-      transform: translate(-50%, -50%) scale(0.82);
-    }
-
-    /* NAV SCROLL MIRROR & LIQUID GLASS EFFECT */
-    .navbar {
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
       isolation: isolate;
+      overflow: visible;
+      max-width: calc(100vw - 24px);
     }
 
-    .navbar.scroll-down {
-      transform: translateY(-4px) scaleX(0.98);
-      opacity: 0.94;
-    }
-
-    .navbar.scroll-up {
-      transform: translateY(0px) scaleX(1);
-      opacity: 1;
-    }
-
-    .nav-links a {
-      transition: color .2s ease, transform .3s ease;
-    }
-
-    .navbar.scroll-down .nav-links a {
-      transform: translateY(-1px);
-    }
-
-    .navbar.scroll-up .nav-links a {
-      transform: translateY(0);
-    }
-
-    /* Liquid Glass optical layers */
-    .nav-glass-backdrop,
-    .nav-glass-refract {
+    .capsule-glass-clip {
       position: absolute;
       inset: 0;
+      border-radius: 9999px;
+      overflow: hidden;
       pointer-events: none;
-      transition: background 0.35s ease, opacity 0.35s ease;
+      z-index: -1;
+    }
+
+    .nav-glass-refract,
+    .nav-glass-backdrop {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      transition: background 0.3s ease;
     }
 
     .nav-glass-refract {
       z-index: -2;
-      -webkit-backdrop-filter: url(#liquid-glass-refract) saturate(125%);
-      backdrop-filter: url(#liquid-glass-refract) saturate(125%);
+      -webkit-backdrop-filter: url(#liquid-glass-refract) saturate(140%);
+      backdrop-filter: url(#liquid-glass-refract) saturate(140%);
     }
 
     .nav-glass-backdrop {
       z-index: -1;
-      background: rgba(10, 10, 12, 0.16);
-      -webkit-backdrop-filter: blur(1px) saturate(125%) contrast(1.04);
-      backdrop-filter: blur(1px) saturate(125%) contrast(1.04);
+      background: rgba(14, 14, 18, 0.36);
+      -webkit-backdrop-filter: blur(2px) saturate(145%) contrast(1.05);
+      backdrop-filter: blur(2px) saturate(145%) contrast(1.05);
     }
 
-    .navbar.scrolled .nav-glass-backdrop {
-      background: rgba(10, 10, 12, 0.28);
+    .capsule-nav.scrolled .nav-glass-backdrop {
+      background: rgba(12, 12, 16, 0.48);
     }
 
-    /* Specular surface sheen & Fresnel glass depth */
-    .navbar::before {
+    .capsule-glass-clip::before {
       content: '';
       position: absolute;
       inset: 0;
-      z-index: -1;
-      pointer-events: none;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       background: linear-gradient(180deg,
-          rgba(255, 255, 255, 0.07) 0%,
-          rgba(255, 255, 255, 0.015) 28%,
-          rgba(255, 255, 255, 0) 60%,
-          rgba(255, 255, 255, 0.025) 100%);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.12),
-        0 8px 24px -10px rgba(0, 0, 0, 0.55);
-      transition: opacity 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .navbar.scrolled::before {
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(255, 255, 255, 0.015) 36%,
+          transparent 100%);
       box-shadow:
         inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.16),
-        0 10px 28px -8px rgba(0, 0, 0, 0.68);
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.1),
+        0 12px 32px -6px rgba(0, 0, 0, 0.72);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* Subtle neutral specular rim along bottom glass boundary */
-    .navbar::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(90deg,
-          transparent 0%,
-          rgba(255, 255, 255, 0.12) 20%,
-          rgba(255, 255, 255, 0.22) 50%,
-          rgba(255, 255, 255, 0.12) 80%,
-          transparent 100%);
-      opacity: 0.75;
-      transition: opacity 0.35s ease;
+    .capsule-nav:hover .capsule-glass-clip::before,
+    .capsule-nav.scrolled .capsule-glass-clip::before {
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
-    .navbar.scrolled::after {
-      opacity: 1;
-    }
-
-    /* Mirror reflection line below nav */
-    .nav-mirror-line {
-      position: fixed;
-      top: 64px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      z-index: 99;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.5s cubic-bezier(.25, .8, .25, 1), opacity 0.4s ease;
-      opacity: 0;
-    }
-
-    .navbar.scrolled~.nav-mirror-line,
-    body.has-scrolled .nav-mirror-line {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-
-    /* NAV */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 20px 0;
-      transition: padding .3s ease, transform 0.4s cubic-bezier(.25, .8, .25, 1), opacity 0.3s ease;
-      border-bottom: 1px solid transparent;
-    }
-
-    .navbar.scrolled {
-      padding: 14px 0;
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-family: 'Archivo', sans-serif;
-      font-weight: 900;
-      font-size: 20px;
-    }
-
-    .nav-logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      letter-spacing: .02em;
-      color: var(--text-dim);
+    .capsule-link {
       position: relative;
-      padding: 4px 0;
-      transition: color .2s ease;
-      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      color: rgba(244, 244, 246, 0.68);
+      transition: color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+      flex-shrink: 0;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text);
+    .capsule-link svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      pointer-events: none;
     }
 
-    .nav-links a.active::after {
+    .capsule-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.1);
+    }
+
+    .capsule-link.active {
+      color: var(--accent);
+      background: rgba(255, 90, 31, 0.14);
+    }
+
+    .capsule-link.active:hover {
+      color: var(--accent);
+      background: rgba(255, 90, 31, 0.2);
+    }
+
+    /* White hover tooltip directly above icon */
+    .capsule-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #ffffff;
+      color: #0a0a0a;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      padding: 5px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .capsule-tooltip::after {
       content: '';
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 4px 4px 0 4px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
+    .capsule-link:hover .capsule-tooltip,
+    .capsule-link:focus-visible .capsule-tooltip,
+    .capsule-link.touch-tip .capsule-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .nav-clock {
-      color: var(--text-faint);
-    }
-
-    .dot-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(255, 90, 31, .6);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(255, 90, 31, .55);
+    @media (max-width: 520px) {
+      .capsule-nav {
+        top: 24px;
+        padding: 6px 10px;
+        gap: 2px;
       }
 
-      70% {
-        box-shadow: 0 0 0 8px rgba(255, 90, 31, 0);
+      .capsule-link {
+        width: 34px;
+        height: 34px;
       }
 
-      100% {
-        box-shadow: 0 0 0 0 rgba(255, 90, 31, 0);
+      .capsule-link svg {
+        width: 16px;
+        height: 16px;
       }
     }
 
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      width: 26px;
-    }
-
-    .nav-toggle span {
-      height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: transform .3s ease, opacity .3s ease;
-    }
-
-    .nav-toggle.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .nav-toggle.open span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .nav-toggle.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    @media (max-width:820px) {
-      .nav-links {
-        position: fixed;
-        top: 64px;
-        left: 16px;
-        right: 16px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        background: rgba(10, 10, 12, 0.45);
-        -webkit-backdrop-filter: blur(4px) saturate(135%) contrast(1.04);
-        backdrop-filter: blur(4px) saturate(135%) contrast(1.04);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        box-shadow:
-          inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-          inset 0 -1px 0 0 rgba(255, 255, 255, 0.1),
-          0 16px 36px -10px rgba(0, 0, 0, 0.72);
-        border-radius: var(--radius-sm);
-        padding: 8px;
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transition: max-height .35s ease, opacity .3s ease, padding .35s ease;
+    @media (prefers-reduced-motion: reduce) {
+      .capsule-link,
+      .capsule-tooltip {
+        transition: opacity 0.15s ease, color 0.15s ease;
+        transform: none !important;
       }
 
-      @supports (backdrop-filter: url(#liquid-glass-refract)) {
-        .nav-links.open {
-          backdrop-filter: url(#liquid-glass-refract) blur(2px) saturate(135%) contrast(1.04);
-        }
-      }
-
-      .nav-links.open {
-        max-height: 400px;
-        opacity: 1;
-        padding: 10px;
-      }
-
-      .nav-links a {
-        padding: 12px 10px;
-        width: 100%;
-      }
-
-      .nav-status {
-        display: none;
-      }
-
-      .nav-toggle {
-        display: flex;
+      .capsule-link .capsule-tooltip {
+        transform: translateX(-50%) !important;
       }
     }
 
@@ -1713,14 +1559,14 @@
     }
 
     /* =====================================================================
-       3D CINEMATIC LOADING SCREEN (ISOLATED SCOPE)
+       HYPERSPACE VORTEX CINEMATIC INTRO (ISOLATED SCOPE)
        ===================================================================== */
     html.loader-active,
     html.loader-active body {
       overflow: hidden !important;
     }
 
-    #portfolio-loader-root {
+    #cinema-root {
       position: fixed;
       inset: 0;
       z-index: 100000;
@@ -1728,229 +1574,228 @@
       height: 100dvh;
       min-height: 100vh;
       overflow: hidden;
-      background: #0B0B0D;
-      color: #F4F4F6;
+      background: #07080A;
+      color: #F0F0F4;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 32px 24px;
-      font-family: 'Commissioner', sans-serif;
+      justify-content: flex-end;
+      padding-bottom: 64px;
       -webkit-font-smoothing: antialiased;
-      transition: opacity 850ms cubic-bezier(0.76, 0, 0.24, 1), transform 850ms cubic-bezier(0.76, 0, 0.24, 1);
-      cursor: default;
+      transition: opacity 550ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    @media (min-width: 768px) {
-      #portfolio-loader-root {
-        padding: 32px;
+    @media (min-width: 640px) {
+      #cinema-root {
+        padding-bottom: 96px;
       }
     }
 
-    #portfolio-loader-root.is-exiting {
+    @media (min-width: 768px) {
+      #cinema-root {
+        padding-bottom: 112px;
+      }
+    }
+
+    #cinema-root.is-exiting {
       opacity: 0;
-      transform: scale(1.03);
       pointer-events: none;
     }
 
-    #portfolio-loader-root *,
-    #portfolio-loader-root *::before,
-    #portfolio-loader-root *::after {
+    #cinema-root *,
+    #cinema-root *::before,
+    #cinema-root *::after {
       box-sizing: border-box;
     }
 
-    #portfolio-loader-root .loader-architectural-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(244, 244, 246, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(244, 244, 246, 0.035) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
-    }
-
-    #portfolio-loader-root .loader-perimeter {
-      position: fixed;
-      inset: 16px;
-      z-index: 10;
-      pointer-events: none;
-      border: 1px solid rgba(36, 36, 42, 0.4);
-    }
-
-    @media (min-width: 768px) {
-      #portfolio-loader-root .loader-perimeter {
-        inset: 24px;
-      }
-    }
-
-    #portfolio-loader-root #webgl-scene {
-      position: fixed;
+    #cosmos-canvas {
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
       display: block;
       pointer-events: none;
     }
 
-    #portfolio-loader-root .loader-header {
-      position: relative;
-      z-index: 20;
-      width: 100%;
-      max-width: 896px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 8px 0;
+    .cinema-contrast-gradient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(7, 8, 10, 0.85) 0%,
+        rgba(7, 8, 10, 0.2) 50%,
+        rgba(7, 8, 10, 0.4) 100%
+      );
     }
 
-    #portfolio-loader-root .loader-label-sm {
-      font-family: 'Source Code Pro', monospace;
-      font-size: 12px;
-      line-height: 16px;
-      letter-spacing: 1.2px;
-      font-weight: 500;
-      text-transform: uppercase;
-      color: #9A9AA6;
-    }
-
-    #portfolio-loader-root .loader-spacer {
-      position: relative;
+    #awakening-veil {
+      position: absolute;
+      inset: 0;
       z-index: 10;
-      flex: 1 1 0%;
-      width: 100%;
-      min-height: 200px;
+      pointer-events: none;
+      background: #07080A;
+      opacity: 0;
     }
 
-    @media (min-width: 768px) {
-      #portfolio-loader-root .loader-spacer {
-        min-height: 280px;
-      }
+    #jump-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: #07080A;
+      opacity: 0;
     }
 
-    #portfolio-loader-root .loader-bottom {
+    #intro-overlay {
       position: relative;
       z-index: 20;
-      width: 100%;
-      max-width: 576px;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 0 20px;
+      max-width: 64rem;
+      margin: 0 auto;
       gap: 24px;
-      padding-bottom: 16px;
     }
 
-    @keyframes loaderWordReveal {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    @media (min-width: 768px) {
+      #intro-overlay {
+        padding: 0 48px;
       }
     }
 
-    @keyframes loaderTrackSettle {
-      from {
-        letter-spacing: 0.03em;
-      }
-      to {
-        letter-spacing: -0.02em;
-      }
-    }
-
-    #portfolio-loader-root .loader-headline {
-      font-family: 'Schibsted Grotesk', sans-serif;
-      font-size: 26px;
-      line-height: 34px;
-      letter-spacing: -0.4px;
+    #primary-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: 1.6px;
       font-weight: 500;
-      color: #F4F4F6;
+      color: #F0F0F4;
       text-wrap: balance;
       margin: 0;
-      animation: loaderTrackSettle 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     @media (min-width: 768px) {
-      #portfolio-loader-root .loader-headline {
-        font-size: 40px;
-        line-height: 48px;
-        letter-spacing: -0.8px;
+      #primary-title {
+        font-size: 64px;
+        line-height: 68px;
+        letter-spacing: 3.2px;
       }
     }
 
-    #portfolio-loader-root .loader-reveal-word {
-      display: inline-block;
-      animation: loaderWordReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    .cinema-title-shadow {
+      text-shadow:
+        0 2px 28px rgba(7, 8, 10, 0.96),
+        0 0 14px rgba(7, 8, 10, 0.9);
     }
 
-    #portfolio-loader-root .loader-progress-wrap {
-      width: 100%;
-      max-width: 448px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    #portfolio-loader-root .loader-telemetry {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    #portfolio-loader-root .loader-percent {
-      font-family: 'Source Code Pro', monospace;
-      font-size: 13px;
-      line-height: 18px;
-      letter-spacing: 0.8px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: #F4F4F6;
-    }
-
-    #portfolio-loader-root .loader-track {
-      width: 100%;
-      height: 1px;
-      background: #24242A;
+    /* Liquid Glass Continue Button */
+    .liquid-glass-btn {
       position: relative;
       overflow: hidden;
+      padding: 16px 32px;
+      border-radius: 2px;
+      color: #F0F0F4;
+      font-family: 'Red Hat Mono', monospace;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 1.8px;
+      font-weight: 500;
+      text-transform: uppercase;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(235, 106, 35, 0.08) 50%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(235, 106, 35, 0.55);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 0 rgba(235, 106, 35, 0.22),
+        0 12px 36px -8px rgba(0, 0, 0, 0.75),
+        0 0 28px rgba(235, 106, 35, 0.16);
+      transition:
+        border-color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1),
+        background 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
     }
 
-    #portfolio-loader-root .loader-bar {
-      height: 100%;
-      width: 100%;
-      background: #FF5E1A;
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #portfolio-loader-root .loader-sr-only {
+    .liquid-glass-btn::before {
+      content: "";
       position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      inset: -40%;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.26) 48%,
+        rgba(238, 152, 0, 0.18) 54%,
+        transparent 65%
+      );
+      transform: translateX(-110%) rotate(12deg);
+      transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .liquid-glass-btn:hover {
+      border-color: rgba(238, 152, 0, 0.88);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 0 rgba(238, 152, 0, 0.38),
+        0 16px 44px -6px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(235, 106, 35, 0.38);
+    }
+
+    .liquid-glass-btn:hover::before {
+      transform: translateX(110%) rotate(12deg);
+    }
+
+    .liquid-glass-btn:active {
+      transform: scale(0.96);
+    }
+
+    .liquid-glass-btn:focus-visible {
+      outline: 1px solid #EE9800;
+      outline-offset: 3px;
+    }
+
+    .liquid-glass-btn .btn-ripple {
+      position: absolute;
+      inset: 0;
+      border-radius: 2px;
+      border: 1px solid rgba(238, 152, 0, 0.6);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .liquid-glass-btn .btn-label {
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes energyRipple {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .liquid-glass-btn:hover .btn-ripple {
+      animation: energyRipple 1.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #portfolio-loader-root,
-      #portfolio-loader-root .loader-reveal-word,
-      #portfolio-loader-root .loader-headline {
+      .liquid-glass-btn:hover .btn-ripple {
         animation: none !important;
-        transition: opacity 250ms ease !important;
+      }
+      #primary-title,
+      #continue-btn {
+        opacity: 1 !important;
         transform: none !important;
+        pointer-events: auto !important;
       }
     }
   </style>
@@ -1958,35 +1803,21 @@
 
 <body>
 
-  <!-- 3D CINEMATIC LOADING SCREEN -->
-  <div id="portfolio-loader-root" role="status" aria-live="polite" aria-label="Loading Aniket's Portfolio">
-    <div aria-hidden="true" class="loader-architectural-grid"></div>
-    <div aria-hidden="true" class="loader-perimeter"></div>
-    <canvas id="webgl-scene" aria-hidden="true"></canvas>
+  <!-- HYPERSPACE VORTEX CINEMATIC INTRO -->
+  <div id="cinema-root" role="region" aria-label="Introduction">
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+    <div class="cinema-contrast-gradient" aria-hidden="true"></div>
+    <div id="awakening-veil" aria-hidden="true"></div>
 
-    <div class="loader-header">
-      <span class="loader-label-sm">ANIKET</span>
-      <span class="loader-label-sm">PORTFOLIO // 2026</span>
+    <div id="intro-overlay">
+      <h1 id="primary-title" class="cinema-title-shadow">Taking you to Aniket&#39;s Portfolio</h1>
+      <button id="continue-btn" type="button" class="liquid-glass-btn">
+        <span class="btn-ripple" aria-hidden="true"></span>
+        <span class="btn-label">CONTINUE →</span>
+      </button>
     </div>
 
-    <div aria-hidden="true" class="loader-spacer"></div>
-
-    <div class="loader-bottom">
-      <h1 id="loader-headline" class="loader-headline">Taking you to Aniket&#39;s Portfolio</h1>
-
-      <div id="loader-progress-container" class="loader-progress-wrap">
-        <div class="loader-telemetry">
-          <span id="loader-status" class="loader-label-sm">INITIALIZING SCENE</span>
-          <span id="loader-percent" class="loader-percent">000%</span>
-        </div>
-
-        <div class="loader-track">
-          <div id="loader-bar" class="loader-bar"></div>
-        </div>
-
-        <progress id="loader-native-progress" value="0" max="100" aria-label="Loading Aniket's Portfolio" class="loader-sr-only">0%</progress>
-      </div>
-    </div>
+    <div id="jump-veil" aria-hidden="true"></div>
   </div>
 
   <!-- LIQUID GLASS REFRACTION & CHROMATIC ABERRATION SVG FILTER -->
@@ -1996,41 +1827,59 @@
         <feImage id="liquid-glass-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none"
           href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgb(128,40,128)'/%3E%3Cstop offset='25%25' stop-color='rgb(128,118,128)'/%3E%3Cstop offset='50%25' stop-color='rgb(128,128,128)'/%3E%3Cstop offset='75%25' stop-color='rgb(128,138,128)'/%3E%3Cstop offset='100%25' stop-color='rgb(128,216,128)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23g)'/%3E%3C/svg%3E"
           result="dispMap" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="36" xChannelSelector="R" yChannelSelector="G" result="dispR" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="dispG" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="20" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="16" xChannelSelector="R" yChannelSelector="G" result="dispB" />
         <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rOnly" />
-        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 0" result="gOnly" />
-        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 0" result="bOnly" />
-        <feComposite in="rOnly" in2="gOnly" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg" />
-        <feComposite in="rg" in2="bOnly" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gOnly" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bOnly" />
+        <feBlend mode="screen" in="rOnly" in2="gOnly" result="rg" />
+        <feBlend mode="screen" in="rg" in2="bOnly" />
       </filter>
     </defs>
   </svg>
 
-  <nav class="navbar" id="navbar" aria-label="Primary navigation">
-    <div class="nav-glass-backdrop" aria-hidden="true"></div>
-    <div class="nav-glass-refract" aria-hidden="true"></div>
-    <div class="container nav-inner">
-      <a href="#home" class="nav-logo">AP<span>.</span></a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#timeline">Timeline</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <div class="nav-status"><span class="dot-pulse"></span> Open to opportunities <span class="nav-clock mono"
-            id="live-clock"></span></div>
-        <button class="nav-toggle" id="nav-toggle"
-          aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-      </div>
+  <nav class="capsule-nav" id="navbar" aria-label="Primary navigation">
+    <div class="capsule-glass-clip" aria-hidden="true">
+      <div class="nav-glass-refract"></div>
+      <div class="nav-glass-backdrop"></div>
     </div>
+
+    <a href="#home" class="capsule-link active" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span class="capsule-tooltip">Home</span>
+    </a>
+
+    <a href="#about" class="capsule-link" aria-label="About">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span class="capsule-tooltip">About</span>
+    </a>
+
+    <a href="#skills" class="capsule-link" aria-label="Skills">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+      <span class="capsule-tooltip">Skills</span>
+    </a>
+
+    <a href="#projects" class="capsule-link" aria-label="Projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10.5 8 13l2 2.5"/><path d="m14 10.5 2 2.5-2 2.5"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>
+      <span class="capsule-tooltip">Projects</span>
+    </a>
+
+    <a href="#timeline" class="capsule-link" aria-label="Timeline">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      <span class="capsule-tooltip">Timeline</span>
+    </a>
+
+    <a href="#achievements" class="capsule-link" aria-label="Achievements">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span class="capsule-tooltip">Achievements</span>
+    </a>
+
+    <a href="#contact" class="capsule-link" aria-label="Contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span class="capsule-tooltip">Contact</span>
+    </a>
   </nav>
-  <div class="nav-mirror-line"></div>
 
   <main>
 
@@ -2535,20 +2384,36 @@
     // ---------- Navbar scroll + active link ----------
     var _navbarEl = document.getElementById('navbar');
     var sections = document.querySelectorAll('main section[id]');
-    var navAnchors = document.querySelectorAll('.nav-links a');
+    var navAnchors = document.querySelectorAll('.capsule-link');
 
-    window.addEventListener('scroll', function () {
+    function updateActiveNav() {
       var scrolled = window.scrollY > 10;
-      _navbarEl.classList.toggle('scrolled', scrolled);
+      if (_navbarEl) _navbarEl.classList.toggle('scrolled', scrolled);
 
-      var current = '';
+      var current = 'home';
       sections.forEach(function (s) {
-        if (window.scrollY >= s.offsetTop - 110) current = s.id;
+        if (window.scrollY >= s.offsetTop - 130) current = s.id;
       });
       navAnchors.forEach(function (a) {
         a.classList.toggle('active', a.getAttribute('href') === '#' + current);
       });
-    }, { passive: true });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // Touch-friendly brief tooltip on tap
+    var touchTipTimer = null;
+    navAnchors.forEach(function (a) {
+      a.addEventListener('touchstart', function () {
+        navAnchors.forEach(function (el) { el.classList.remove('touch-tip'); });
+        a.classList.add('touch-tip');
+        if (touchTipTimer) clearTimeout(touchTipTimer);
+        touchTipTimer = setTimeout(function () {
+          a.classList.remove('touch-tip');
+        }, 1100);
+      }, { passive: true });
+    });
 
     // ---------- Reveal on scroll ----------
     var reveals = document.querySelectorAll('.reveal');
@@ -2571,24 +2436,6 @@
     }, { threshold: 0.15 });
     termWindows.forEach(function (tw) { termObserver.observe(tw); });
 
-    // ---------- Mobile nav toggle ----------
-    var navToggle = document.getElementById('nav-toggle');
-    var navLinks = document.getElementById('nav-links');
-    if (navToggle) {
-      navToggle.addEventListener('click', function () {
-        var isOpen = navToggle.classList.toggle('open');
-        navLinks.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-      navLinks.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          navToggle.classList.remove('open');
-          navLinks.classList.remove('open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
     // ---------- Tilt on project cards ----------
     document.querySelectorAll('.work-card').forEach(function (card) {
       card.addEventListener('mousemove', function (e) {
@@ -2602,25 +2449,7 @@
   </script>
 
 
-  <!-- PANDA CURSOR ELEMENT -->
-  <div id="panda-cursor" aria-hidden="true">&#x1F43C;</div>
-
   <script>
-    // PANDA CURSOR FOLLOW LOGIC
-    (function () {
-      var panda = document.getElementById('panda-cursor');
-      if (!panda) return;
-      window.addEventListener('mousemove', function (e) {
-        panda.style.opacity = '1';
-        panda.style.left = e.clientX + 'px';
-        panda.style.top = e.clientY + 'px';
-      }, { passive: true });
-      window.addEventListener('mousedown', function () { panda.classList.add('clicking'); });
-      window.addEventListener('mouseup', function () { panda.classList.remove('clicking'); });
-      document.addEventListener('mouseleave', function () { panda.style.opacity = '0'; });
-      document.addEventListener('mouseenter', function () { panda.style.opacity = '1'; });
-    })();
-
     // PHOTO SLIDESHOW LOGIC
     (function () {
       var _photoSlides = [];
@@ -2693,7 +2522,7 @@
       }
 
       function buildDisplacementMap() {
-        var w = 512, h = 128;
+        var w = 384, h = 64;
         var canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
@@ -2702,21 +2531,25 @@
         var img = ctx.createImageData(w, h);
         var data = img.data;
 
-        for (var y = 0; y < h; y++) {
-          var ny = (y / (h - 1)) * 2 - 1;
-          var ay = Math.abs(ny);
-          var sy = ny < 0 ? -1 : 1;
-          var bevelY = smoothstep(0.24, 1.0, ay);
-          var baseDy = sy * Math.pow(bevelY, 1.38) * 0.88 + ny * 0.12;
+        // Pill/capsule SDF normal + smooth edge bevel refraction
+        var aspect = w / h;
+        var halfLen = aspect - 1;
 
+        for (var y = 0; y < h; y++) {
+          var py = (y / (h - 1)) * 2 - 1;
           for (var x = 0; x < w; x++) {
-            var nx = (x / (w - 1)) * 2 - 1;
-            var ax = Math.abs(nx);
-            var sx = nx < 0 ? -1 : 1;
-            var bevelX = smoothstep(0.76, 1.0, ax);
-            var ripple = Math.sin(nx * Math.PI * 4) * 0.08 * ay;
-            var dx = sx * Math.pow(bevelX, 1.4) * 0.65 + nx * 0.1 + ripple;
-            var dy = baseDy + Math.cos(nx * Math.PI * 3) * 0.05 * ay;
+            var px = ((x / (w - 1)) * 2 - 1) * aspect;
+            var cx = Math.max(-halfLen, Math.min(halfLen, px));
+            var vx = px - cx;
+            var vy = py;
+            var dist = Math.hypot(vx, vy);
+            var nx = dist > 1e-5 ? vx / dist : 0;
+            var ny = dist > 1e-5 ? vy / dist : 0;
+
+            var edge = smoothstep(0.32, 1.0, Math.min(1, dist));
+            var mag = Math.pow(edge, 1.45) * 0.9 + Math.min(1, dist) * 0.1;
+            var dx = nx * mag;
+            var dy = ny * mag;
 
             var idx = (y * w + x) * 4;
             data[idx] = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
@@ -2739,296 +2572,122 @@
       }
     })();
 
-    // 3D CINEMATIC LOADING SCREEN CONTROLLER
+    // HYPERSPACE VORTEX CINEMATIC INTRO CONTROLLER
     (function () {
       'use strict';
 
-      class PortfolioScene3D {
-        constructor(canvas) {
-          this.canvas = canvas;
-          this.rafId = null;
-          this.isDisposed = false;
-          this.isExiting = false;
-          this.isFallback = false;
-          this.pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-          this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          this.clock = typeof THREE !== 'undefined' ? new THREE.Clock() : null;
+      function initHyperspaceIntro() {
+        var cinemaRoot = document.getElementById('cinema-root');
+        var canvas = document.getElementById('cosmos-canvas');
+        var primaryTitle = document.getElementById('primary-title');
+        var continueBtn = document.getElementById('continue-btn');
+        var awakeningVeil = document.getElementById('awakening-veil');
+        var jumpVeil = document.getElementById('jump-veil');
 
-          if (typeof THREE === 'undefined' || !this.initWebGL()) {
-            this.isFallback = true;
-            return;
-          }
-
-          this.bindEvents();
-          this.animate();
+        if (!cinemaRoot || !continueBtn || !primaryTitle) {
+          document.documentElement.classList.remove('loader-active');
+          return;
         }
 
-        initWebGL() {
-          try {
-            var width = window.innerWidth || 1280;
-            var height = window.innerHeight || 720;
+        var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var isMobile = window.innerWidth < 768;
 
-            this.renderer = new THREE.WebGLRenderer({
-              canvas: this.canvas,
+        var physicsActive = false;
+        var isJumping = false;
+        var isHoveringBtn = false;
+        var isDisposed = false;
+        var rafId = null;
+        var jumpTime = 0;
+
+        var targetMouseX = 0;
+        var targetMouseY = 0;
+        var currentMouseX = 0;
+        var currentMouseY = 0;
+        var prevMouseX = 0;
+        var prevMouseY = 0;
+        var mouseSpeed = 0;
+        var pointerActive = false;
+
+        var magX = 0;
+        var magY = 0;
+        var targetMagX = 0;
+        var targetMagY = 0;
+
+        function updatePointer(clientX, clientY) {
+          pointerActive = true;
+          targetMouseX = (clientX / (window.innerWidth || 1)) * 2 - 1;
+          targetMouseY = -((clientY / (window.innerHeight || 1)) * 2 - 1);
+
+          if (isHoveringBtn) {
+            var rect = continueBtn.getBoundingClientRect();
+            var cx = rect.left + rect.width * 0.5;
+            var cy = rect.top + rect.height * 0.5;
+            targetMagX = Math.max(-14, Math.min(14, (clientX - cx) * 0.22));
+            targetMagY = Math.max(-10, Math.min(10, (clientY - cy) * 0.22));
+          }
+        }
+
+        function onPointerMove(e) {
+          updatePointer(e.clientX, e.clientY);
+        }
+
+        function onTouchMove(e) {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }
+
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
+
+        continueBtn.addEventListener('mouseenter', function () {
+          isHoveringBtn = true;
+        });
+        continueBtn.addEventListener('mouseleave', function () {
+          isHoveringBtn = false;
+          targetMagX = 0;
+          targetMagY = 0;
+        });
+
+        var seqState = {
+          phaseProgress: 0,
+          exposure: 1.18,
+          fov: isMobile ? 54 : 46
+        };
+
+        var hasWebGL = typeof THREE !== 'undefined';
+        var renderer = null;
+        var scene = null;
+        var camera = null;
+        var handleResize = null;
+        var coronaTex = null;
+        var nebulaTex = null;
+
+        if (hasWebGL && canvas) {
+          try {
+            renderer = new THREE.WebGLRenderer({
+              canvas: canvas,
               antialias: true,
-              alpha: true,
+              alpha: false,
               powerPreference: 'high-performance'
             });
-            this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            this.renderer.setSize(width, height, false);
-            this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            this.renderer.toneMappingExposure = 1.25;
-            this.renderer.shadowMap.enabled = true;
-            this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-            this.scene = new THREE.Scene();
-
-            this.camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-            this.camera.position.set(0, 0.45, 7.2);
-
-            this.buildEnvironment();
-            this.buildLights();
-            this.buildSculpture();
-            this.updateResponsiveScale();
-            return true;
-          } catch (e) {
-            return false;
+          } catch (err) {
+            renderer = null;
+            hasWebGL = false;
           }
         }
 
-        buildEnvironment() {
-          var pmremGenerator = new THREE.PMREMGenerator(this.renderer);
-          pmremGenerator.compileEquirectangularShader();
+        function cleanupAndRevealPortfolio() {
+          if (isDisposed) return;
+          isDisposed = true;
+          if (rafId) cancelAnimationFrame(rafId);
 
-          var envScene = new THREE.Scene();
-          envScene.background = new THREE.Color(0x0b0b0d);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('touchmove', onTouchMove);
+          if (handleResize) window.removeEventListener('resize', handleResize);
 
-          var topPanel = new THREE.Mesh(
-            new THREE.PlaneGeometry(14, 14),
-            new THREE.MeshBasicMaterial({ color: 0xe6eaf2, side: THREE.DoubleSide })
-          );
-          topPanel.position.set(0, 8, 0);
-          topPanel.rotation.x = Math.PI / 2;
-          envScene.add(topPanel);
-
-          var sideStrip = new THREE.Mesh(
-            new THREE.PlaneGeometry(4, 12),
-            new THREE.MeshBasicMaterial({ color: 0xb8c0d0, side: THREE.DoubleSide })
-          );
-          sideStrip.position.set(-8, 1, 3);
-          sideStrip.lookAt(0, 0, 0);
-          envScene.add(sideStrip);
-
-          var orangeStrip = new THREE.Mesh(
-            new THREE.PlaneGeometry(1.4, 10),
-            new THREE.MeshBasicMaterial({ color: 0xff5e1a, side: THREE.DoubleSide })
-          );
-          orangeStrip.position.set(7.5, -1.5, -2.5);
-          orangeStrip.lookAt(0, 0, 0);
-          envScene.add(orangeStrip);
-
-          this.envRenderTarget = pmremGenerator.fromScene(envScene, 0.035);
-          this.scene.environment = this.envRenderTarget.texture;
-          pmremGenerator.dispose();
-        }
-
-        buildLights() {
-          var ambient = new THREE.AmbientLight(0x18181c, 0.9);
-          this.scene.add(ambient);
-
-          var keyLight = new THREE.SpotLight(0xf4f6fa, 3.2, 25, Math.PI / 5, 0.65, 1.2);
-          keyLight.position.set(4.5, 6.5, 5.0);
-          keyLight.castShadow = true;
-          keyLight.shadow.mapSize.width = 1024;
-          keyLight.shadow.mapSize.height = 1024;
-          keyLight.shadow.bias = -0.0005;
-          this.scene.add(keyLight);
-
-          var rimLight = new THREE.PointLight(0xff5e1a, 2.6, 14, 1.8);
-          rimLight.position.set(-3.6, -1.2, -2.6);
-          this.scene.add(rimLight);
-
-          var fillLight = new THREE.DirectionalLight(0x7c8699, 0.85);
-          fillLight.position.set(-4, 2, 4);
-          this.scene.add(fillLight);
-        }
-
-        buildSculpture() {
-          this.rig = new THREE.Group();
-          this.rig.position.y = 0.65;
-          this.scene.add(this.rig);
-
-          var outerGeo = new THREE.IcosahedronGeometry(1.32, 0);
-          var glassShellMat = new THREE.MeshPhysicalMaterial({
-            color: 0x18181f,
-            metalness: 0.2,
-            roughness: 0.05,
-            transparent: true,
-            opacity: 0.28,
-            depthWrite: false,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.04,
-            reflectivity: 1.0,
-            envMapIntensity: 2.4
-          });
-          this.outerMesh = new THREE.Mesh(outerGeo, glassShellMat);
-          this.rig.add(this.outerMesh);
-
-          var outerEdges = new THREE.EdgesGeometry(outerGeo);
-          var outerLineMat = new THREE.LineBasicMaterial({
-            color: 0x8e95a5,
-            transparent: true,
-            opacity: 0.55
-          });
-          this.outerWire = new THREE.LineSegments(outerEdges, outerLineMat);
-          this.outerMesh.add(this.outerWire);
-
-          var innerGeo = new THREE.OctahedronGeometry(0.84, 0);
-          var chromeCoreMat = new THREE.MeshPhysicalMaterial({
-            color: 0x2a2b34,
-            metalness: 0.96,
-            roughness: 0.12,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.06,
-            envMapIntensity: 2.2
-          });
-          this.innerMesh = new THREE.Mesh(innerGeo, chromeCoreMat);
-          this.innerMesh.castShadow = true;
-          this.innerMesh.receiveShadow = true;
-          this.rig.add(this.innerMesh);
-
-          var innerEdges = new THREE.EdgesGeometry(innerGeo);
-          var orangeEdgeMat = new THREE.LineBasicMaterial({
-            color: 0xff5e1a,
-            transparent: true,
-            opacity: 0.92
-          });
-          this.innerEdges = new THREE.LineSegments(innerEdges, orangeEdgeMat);
-          this.innerMesh.add(this.innerEdges);
-
-          var ringGeo = new THREE.TorusGeometry(1.68, 0.012, 16, 128);
-          var ringMat = new THREE.MeshStandardMaterial({
-            color: 0xff5e1a,
-            emissive: 0xff5e1a,
-            emissiveIntensity: 0.65,
-            metalness: 0.8,
-            roughness: 0.2
-          });
-          this.orbitalRing = new THREE.Mesh(ringGeo, ringMat);
-          this.orbitalRing.rotation.x = Math.PI * 0.38;
-          this.orbitalRing.rotation.y = Math.PI * 0.15;
-          this.rig.add(this.orbitalRing);
-
-          var gimbalGeo = new THREE.TorusGeometry(1.86, 0.008, 16, 128);
-          var gimbalMat = new THREE.MeshStandardMaterial({
-            color: 0x4b4d5a,
-            metalness: 0.9,
-            roughness: 0.25
-          });
-          this.gimbalRing = new THREE.Mesh(gimbalGeo, gimbalMat);
-          this.gimbalRing.rotation.x = -Math.PI * 0.28;
-          this.gimbalRing.rotation.z = Math.PI * 0.22;
-          this.rig.add(this.gimbalRing);
-
-          var floorGeo = new THREE.PlaneGeometry(18, 18);
-          var floorMat = new THREE.ShadowMaterial({ opacity: 0.45 });
-          this.floor = new THREE.Mesh(floorGeo, floorMat);
-          this.floor.rotation.x = -Math.PI / 2;
-          this.floor.position.y = -1.65;
-          this.floor.receiveShadow = true;
-          this.scene.add(this.floor);
-        }
-
-        updateResponsiveScale() {
-          if (!this.rig || !this.camera) return;
-          var w = window.innerWidth || 1280;
-          if (w < 640) {
-            this.rig.scale.setScalar(0.52);
-            this.rig.position.y = 0.62;
-          } else if (w < 1024) {
-            this.rig.scale.setScalar(0.72);
-            this.rig.position.y = 0.64;
-          } else {
-            this.rig.scale.setScalar(0.85);
-            this.rig.position.y = 0.65;
-          }
-        }
-
-        bindEvents() {
-          var self = this;
-          this.onResize = function () {
-            if (self.isDisposed) return;
-            var w = window.innerWidth || 1280;
-            var h = window.innerHeight || 720;
-            self.camera.aspect = w / h;
-            self.camera.updateProjectionMatrix();
-            self.renderer.setSize(w, h, false);
-            self.updateResponsiveScale();
-          };
-
-          this.onPointerMove = function (e) {
-            var point = e.touches && e.touches[0] ? e.touches[0] : e;
-            self.pointer.targetX = ((point.clientX / (window.innerWidth || 1)) - 0.5) * 2;
-            self.pointer.targetY = ((point.clientY / (window.innerHeight || 1)) - 0.5) * 2;
-          };
-
-          window.addEventListener('resize', this.onResize, { passive: true });
-          window.addEventListener('mousemove', this.onPointerMove, { passive: true });
-          window.addEventListener('touchmove', this.onPointerMove, { passive: true });
-        }
-
-        animate() {
-          if (this.isDisposed) return;
-          var self = this;
-          this.rafId = requestAnimationFrame(function () { self.animate(); });
-
-          var elapsed = this.clock ? this.clock.getElapsedTime() : 0;
-
-          if (!this.reducedMotion) {
-            this.pointer.x += (this.pointer.targetX - this.pointer.x) * 0.045;
-            this.pointer.y += (this.pointer.targetY - this.pointer.y) * 0.045;
-
-            var targetCamX = this.pointer.x * 0.42;
-            var targetCamY = 0.45 - this.pointer.y * 0.25;
-            this.camera.position.x += (targetCamX - this.camera.position.x) * 0.05;
-            this.camera.position.y += (targetCamY - this.camera.position.y) * 0.05;
-            this.camera.lookAt(0, 0.25, 0);
-
-            if (this.outerMesh && this.innerMesh && this.orbitalRing && this.gimbalRing) {
-              this.outerMesh.rotation.y = elapsed * 0.22;
-              this.outerMesh.rotation.x = Math.sin(elapsed * 0.35) * 0.14;
-
-              this.innerMesh.rotation.y = -elapsed * 0.34;
-              this.innerMesh.rotation.z = elapsed * 0.18;
-
-              this.orbitalRing.rotation.z = elapsed * 0.28;
-              this.gimbalRing.rotation.y = -elapsed * 0.19;
-
-              this.rig.position.y += Math.sin(elapsed * 1.1) * 0.0012;
-            }
-          }
-
-          if (this.isExiting && this.camera.position.z > 4.8) {
-            this.camera.position.z -= 0.04;
-          }
-
-          this.renderer.render(this.scene, this.camera);
-        }
-
-        triggerExit() {
-          this.isExiting = true;
-        }
-
-        dispose() {
-          this.isDisposed = true;
-          if (this.rafId) cancelAnimationFrame(this.rafId);
-          if (this.onResize) window.removeEventListener('resize', this.onResize);
-          if (this.onPointerMove) {
-            window.removeEventListener('mousemove', this.onPointerMove);
-            window.removeEventListener('touchmove', this.onPointerMove);
-          }
-          if (this.scene) {
-            this.scene.traverse(function (obj) {
+          if (scene) {
+            scene.traverse(function (obj) {
               if (obj.geometry) obj.geometry.dispose();
               if (obj.material) {
                 if (Array.isArray(obj.material)) {
@@ -3039,208 +2698,760 @@
               }
             });
           }
-          if (this.envRenderTarget) this.envRenderTarget.dispose();
-          if (this.renderer) this.renderer.dispose();
-        }
-      }
+          if (coronaTex) coronaTex.dispose();
+          if (nebulaTex) nebulaTex.dispose();
+          if (renderer) renderer.dispose();
 
-      class PortfolioLoaderController {
-        constructor(scene3D) {
-          this.scene3D = scene3D;
-          this.rootEl = document.getElementById('portfolio-loader-root');
-          this.headlineEl = document.getElementById('loader-headline');
-          this.statusEl = document.getElementById('loader-status');
-          this.percentEl = document.getElementById('loader-percent');
-          this.barEl = document.getElementById('loader-bar');
-          this.nativeProgressEl = document.getElementById('loader-native-progress');
-
-          this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          this.progress = 0;
-          this.rafId = null;
-          this.hasExited = false;
-          this.docLoaded = document.readyState === 'complete';
-          this.fontsReady = false;
-
-          this.states = [
-            { threshold: 0, label: 'INITIALIZING SCENE' },
-            { threshold: 28, label: 'COMPILING SHADERS' },
-            { threshold: 64, label: 'CALIBRATING OPTICS' },
-            { threshold: 100, label: 'READY' }
-          ];
-
-          this.prepareHeadlineReveal();
-          this.trackReadiness();
-          this.start();
-        }
-
-        prepareHeadlineReveal() {
-          if (!this.headlineEl || this.reducedMotion) return;
-          var text = this.headlineEl.textContent.trim();
-          var words = text.split(' ');
-          this.headlineEl.textContent = '';
-
-          words.forEach(function (word, index) {
-            var span = document.createElement('span');
-            span.textContent = word;
-            span.className = 'loader-reveal-word';
-            span.style.animationDelay = (index * 70) + 'ms';
-            this.headlineEl.appendChild(span);
-            if (index < words.length - 1) {
-              this.headlineEl.appendChild(document.createTextNode(' '));
-            }
-          }, this);
-        }
-
-        trackReadiness() {
-          var self = this;
-          if (!this.docLoaded) {
-            window.addEventListener('load', function () {
-              self.docLoaded = true;
-            }, { once: true });
-          }
-
-          if (document.fonts && document.fonts.ready) {
-            Promise.race([
-              document.fonts.ready,
-              new Promise(function (resolve) { setTimeout(resolve, 1800); })
-            ]).then(function () {
-              self.fontsReady = true;
-            });
-          } else {
-            this.fontsReady = true;
-          }
-
-          // Hard safety fallback: never trap the user if an external asset stalls
-          setTimeout(function () {
-            self.docLoaded = true;
-            self.fontsReady = true;
-            if (!self.hasExited) self.finishAndExit();
-          }, 4200);
-        }
-
-        start() {
-          var self = this;
-          this.progress = 0;
-          this.updateUI(0);
-
-          var startTime = performance.now();
-          var minDuration = this.reducedMotion ? 550 : 2100;
-
-          function tick(now) {
-            if (self.hasExited) return;
-            var elapsed = now - startTime;
-            var raw = Math.min(elapsed / minDuration, 1);
-            var eased = 1 - Math.pow(1 - raw, 3);
-            var isReady = self.docLoaded && self.fontsReady;
-
-            var target = Math.round(eased * (isReady ? 100 : 92));
-            if (target > self.progress) {
-              self.progress = target;
-              self.updateUI(self.progress);
-            }
-
-            if (raw >= 1 && isReady) {
-              self.finishAndExit();
-              return;
-            }
-
-            self.rafId = requestAnimationFrame(tick);
-          }
-
-          this.rafId = requestAnimationFrame(tick);
-        }
-
-        updateUI(value) {
-          var clamped = Math.max(0, Math.min(100, value));
-          var formatted = String(clamped).padStart(3, '0') + '%';
-
-          if (this.percentEl) this.percentEl.textContent = formatted;
-          if (this.barEl) this.barEl.style.transform = 'scaleX(' + (clamped / 100) + ')';
-          if (this.nativeProgressEl) this.nativeProgressEl.value = clamped;
-
-          if (this.statusEl) {
-            var activeLabel = this.states[0].label;
-            for (var i = 0; i < this.states.length; i++) {
-              if (clamped >= this.states[i].threshold) {
-                activeLabel = this.states[i].label;
-              }
-            }
-            if (this.statusEl.textContent !== activeLabel) {
-              this.statusEl.textContent = activeLabel;
-            }
-          }
-        }
-
-        finishAndExit() {
-          if (this.hasExited) return;
-          this.hasExited = true;
-          if (this.rafId) cancelAnimationFrame(this.rafId);
-
-          this.updateUI(100);
-          window.dispatchEvent(new CustomEvent('portfolio:loaded'));
-
-          var self = this;
-          var holdMs = this.reducedMotion ? 120 : 260;
-          var exitMs = this.reducedMotion ? 260 : 850;
-
-          setTimeout(function () {
-            if (self.scene3D) self.scene3D.triggerExit();
-            if (self.rootEl) self.rootEl.classList.add('is-exiting');
-            document.documentElement.classList.remove('loader-active');
-
-            setTimeout(function () {
-              if (self.scene3D) self.scene3D.dispose();
-              if (self.rootEl && self.rootEl.parentNode) {
-                self.rootEl.parentNode.removeChild(self.rootEl);
-              }
-              window.dispatchEvent(new CustomEvent('portfolio:ready'));
-            }, exitMs);
-          }, holdMs);
-        }
-      }
-
-      function initLoader() {
-        var canvas = document.getElementById('webgl-scene');
-        if (!canvas) {
           document.documentElement.classList.remove('loader-active');
+          cinemaRoot.classList.add('is-exiting');
+          setTimeout(function () {
+            if (cinemaRoot.parentNode) {
+              cinemaRoot.parentNode.removeChild(cinemaRoot);
+            }
+            window.dispatchEvent(new CustomEvent('portfolio:ready'));
+          }, 560);
+        }
+
+        if (prefersReducedMotion || !hasWebGL || typeof gsap === 'undefined') {
+          physicsActive = true;
+          primaryTitle.style.opacity = '1';
+          continueBtn.style.opacity = '1';
+          continueBtn.style.pointerEvents = 'auto';
+        } else {
+          gsap.set(awakeningVeil, { opacity: 0.72 });
+          gsap.set(primaryTitle, { opacity: 0, y: 18 });
+          gsap.set(continueBtn, { opacity: 0, y: 14, pointerEvents: 'none' });
+
+          var tl = gsap.timeline();
+          tl.to(awakeningVeil, { opacity: 0, duration: 2.0, ease: 'power2.out' }, 0);
+          tl.to(seqState, { phaseProgress: 1, duration: 9.5, ease: 'power1.inOut' }, 0);
+          tl.to(primaryTitle, { opacity: 1, y: 0, duration: 1.8, ease: 'power3.out' }, 8.0);
+          tl.to(continueBtn, {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            onStart: function () {
+              continueBtn.style.pointerEvents = 'auto';
+              physicsActive = true;
+            }
+          }, 10.0);
+        }
+
+        if (!hasWebGL || !renderer) {
+          continueBtn.addEventListener('click', function () {
+            if (isJumping) return;
+            isJumping = true;
+            continueBtn.style.pointerEvents = 'none';
+            cleanupAndRevealPortfolio();
+          });
           return;
         }
-        var scene3D = new PortfolioScene3D(canvas);
-        new PortfolioLoaderController(scene3D);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        renderer.setClearColor(0x07080a, 1);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(seqState.fov, window.innerWidth / window.innerHeight, 0.1, 700);
+
+        // ============================================================
+        // 1. GRAVITATIONAL ENERGY STRUCTURE & HYPERSPACE VORTEX
+        // ============================================================
+        var vortexGroup = new THREE.Group();
+        vortexGroup.position.set(0.2, 1.35, -14.5);
+        vortexGroup.rotation.x = 0.28;
+        vortexGroup.rotation.z = -0.16;
+        scene.add(vortexGroup);
+
+        // A. Event Horizon Singularity Core
+        vortexGroup.add(new THREE.Mesh(
+          new THREE.SphereGeometry(1.75, 64, 64),
+          new THREE.MeshBasicMaterial({ color: 0x020203 })
+        ));
+
+        // Gravitational Lensing Photon Shell
+        var photonMat = new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          vertexShader: [
+            'varying vec3 vNormal;',
+            'varying vec3 vWorldPos;',
+            'void main() {',
+            '  vNormal = normalize(normalMatrix * normal);',
+            '  vec4 worldPos = modelMatrix * vec4(position, 1.0);',
+            '  vWorldPos = worldPos.xyz;',
+            '  gl_Position = projectionMatrix * viewMatrix * worldPos;',
+            '}'
+          ].join('\n'),
+          fragmentShader: [
+            'varying vec3 vNormal;',
+            'varying vec3 vWorldPos;',
+            'void main() {',
+            '  vec3 N = normalize(vNormal);',
+            '  vec3 V = normalize(cameraPosition - vWorldPos);',
+            '  float rim = pow(0.68 - dot(N, V), 4.6);',
+            '  vec3 col = mix(vec3(0.92, 0.38, 0.08), vec3(1.0, 0.82, 0.46), rim);',
+            '  gl_FragColor = vec4(col, clamp(rim * 1.9, 0.0, 0.98));',
+            '}'
+          ].join('\n')
+        });
+        vortexGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.12, 64, 64), photonMat));
+
+        // Bent Spacetime Lensing Halo
+        var lensingArcMat = new THREE.ShaderMaterial({
+          uniforms: { uTime: { value: 0 } },
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          vertexShader: [
+            'varying vec2 vUv;',
+            'varying vec3 vNormal;',
+            'varying vec3 vWorldPos;',
+            'void main() {',
+            '  vUv = uv;',
+            '  vNormal = normalize(normalMatrix * normal);',
+            '  vec4 worldPos = modelMatrix * vec4(position, 1.0);',
+            '  vWorldPos = worldPos.xyz;',
+            '  gl_Position = projectionMatrix * viewMatrix * worldPos;',
+            '}'
+          ].join('\n'),
+          fragmentShader: [
+            'uniform float uTime;',
+            'varying vec2 vUv;',
+            'varying vec3 vNormal;',
+            'varying vec3 vWorldPos;',
+            'void main() {',
+            '  vec3 N = normalize(vNormal);',
+            '  vec3 V = normalize(cameraPosition - vWorldPos);',
+            '  float fresnel = pow(1.0 - abs(dot(N, V)), 2.0);',
+            '  float pulse = 0.65 + 0.35 * sin(vUv.x * 18.0 - uTime * 2.4);',
+            '  vec3 col = mix(vec3(0.92, 0.41, 0.10), vec3(1.0, 0.78, 0.38), pulse);',
+            '  gl_FragColor = vec4(col, fresnel * pulse * 0.75);',
+            '}'
+          ].join('\n')
+        });
+        var lensingArc = new THREE.Mesh(new THREE.TorusGeometry(2.28, 0.075, 24, 140), lensingArcMat);
+        lensingArc.rotation.y = 0.18;
+        vortexGroup.add(lensingArc);
+
+        // B. Twisted Toroidal Energy Fields
+        function createEnergyFieldManifold(radius, tube, p, q, speedScale, opacityScale) {
+          var geo = new THREE.TorusKnotGeometry(radius, tube, 220, 24, p, q);
+          var mat = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uSpeed: { value: speedScale },
+              uOpacity: { value: opacityScale }
+            },
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            vertexShader: [
+              'uniform float uTime;',
+              'varying vec2 vUv;',
+              'varying vec3 vNormal;',
+              'varying vec3 vWorldPos;',
+              'void main() {',
+              '  vUv = uv;',
+              '  vNormal = normalize(normalMatrix * normal);',
+              '  vec3 pos = position;',
+              '  float wave = sin(uv.x * 24.0 - uTime * 1.4) * 0.08;',
+              '  pos += normal * wave;',
+              '  vec4 worldPos = modelMatrix * vec4(pos, 1.0);',
+              '  vWorldPos = worldPos.xyz;',
+              '  gl_Position = projectionMatrix * viewMatrix * worldPos;',
+              '}'
+            ].join('\n'),
+            fragmentShader: [
+              'uniform float uTime;',
+              'uniform float uSpeed;',
+              'uniform float uOpacity;',
+              'varying vec2 vUv;',
+              'varying vec3 vNormal;',
+              'varying vec3 vWorldPos;',
+              'void main() {',
+              '  vec3 N = normalize(vNormal);',
+              '  vec3 V = normalize(cameraPosition - vWorldPos);',
+              '  float fresnel = pow(1.0 - abs(dot(N, V)), 2.2);',
+              '  float stream1 = sin(vUv.x * 48.0 - uTime * uSpeed * 2.6 + vUv.y * 6.2831);',
+              '  float stream2 = cos(vUv.x * 22.0 + uTime * uSpeed * 1.5 - vUv.y * 12.566);',
+              '  float filament = smoothstep(0.15, 0.95, 0.5 + 0.35 * stream1 + 0.25 * stream2);',
+              '  vec3 charcoal = vec3(0.08, 0.085, 0.095);',
+              '  vec3 burntOrange = vec3(0.92, 0.41, 0.12);',
+              '  vec3 goldenAmber = vec3(0.98, 0.68, 0.24);',
+              '  vec3 col = mix(charcoal, burntOrange, filament);',
+              '  col = mix(col, goldenAmber, pow(filament, 2.2) * fresnel);',
+              '  float alpha = (0.14 + 0.86 * filament * fresnel) * uOpacity;',
+              '  gl_FragColor = vec4(col, alpha);',
+              '}'
+            ].join('\n')
+          });
+          var mesh = new THREE.Mesh(geo, mat);
+          vortexGroup.add(mesh);
+          return { mesh: mesh, mat: mat };
+        }
+
+        var fieldInner = createEnergyFieldManifold(3.6, 0.22, 2, 3, 1.0, 0.72);
+        var fieldOuter = createEnergyFieldManifold(5.4, 0.14, 3, 5, 0.75, 0.48);
+
+        // C. Warped Spacetime Gravitational Funnel
+        var funnelGeo = new THREE.PlaneGeometry(26, 26, 76, 76);
+        funnelGeo.rotateX(-Math.PI * 0.5);
+        var funnelMat = new THREE.ShaderMaterial({
+          uniforms: { uTime: { value: 0 } },
+          transparent: true,
+          wireframe: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          vertexShader: [
+            'uniform float uTime;',
+            'varying float vDist;',
+            'varying float vWave;',
+            'void main() {',
+            '  vec3 pos = position;',
+            '  float r = length(pos.xz);',
+            '  vDist = r;',
+            '  float well = -4.6 / (1.0 + r * r * 0.16);',
+            '  float ripple = sin(r * 2.2 - uTime * 1.6) * 0.12 * exp(-r * 0.08);',
+            '  vWave = ripple;',
+            '  pos.y += well + ripple - 1.4;',
+            '  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);',
+            '}'
+          ].join('\n'),
+          fragmentShader: [
+            'varying float vDist;',
+            'varying float vWave;',
+            'void main() {',
+            '  float fade = smoothstep(1.4, 3.2, vDist) * (1.0 - smoothstep(7.5, 13.0, vDist));',
+            '  vec3 charcoal = vec3(0.22, 0.23, 0.26);',
+            '  vec3 amber = vec3(0.92, 0.44, 0.14);',
+            '  vec3 col = mix(amber, charcoal, smoothstep(2.0, 8.5, vDist));',
+            '  gl_FragColor = vec4(col, fade * (0.22 + abs(vWave) * 1.2));',
+            '}'
+          ].join('\n')
+        });
+        var funnelMesh = new THREE.Mesh(funnelGeo, funnelMat);
+        vortexGroup.add(funnelMesh);
+
+        // D. Flowing Relativistic Vortex Particle Streams
+        var vortexPCount = isMobile ? 1100 : 2200;
+        var vpPos = new Float32Array(vortexPCount * 3);
+        var vpCol = new Float32Array(vortexPCount * 3);
+        var vpSizes = new Float32Array(vortexPCount);
+        var vpAlphas = new Float32Array(vortexPCount);
+        var vpMeta = new Float32Array(vortexPCount * 3);
+
+        for (var i = 0; i < vortexPCount; i++) {
+          var arm = i % 3;
+          var r = 2.1 + Math.pow(Math.random(), 1.35) * 9.5;
+          var angle = (arm * (Math.PI * 2 / 3)) + (r * 0.55) + (Math.random() - 0.5) * 0.75;
+          var yOff = (Math.random() - 0.5) * (1.6 / (1.0 + r * 0.15)) - (2.2 / (1.0 + r * r * 0.2));
+
+          vpMeta[i * 3] = r;
+          vpMeta[i * 3 + 1] = angle;
+          vpMeta[i * 3 + 2] = yOff;
+
+          vpPos[i * 3] = Math.cos(angle) * r;
+          vpPos[i * 3 + 1] = yOff;
+          vpPos[i * 3 + 2] = Math.sin(angle) * r;
+
+          vpSizes[i] = 0.85 + Math.random() * 1.9;
+          vpAlphas[i] = (0.35 + Math.random() * 0.6) * (1.0 - Math.min(0.65, (r - 2.1) / 14.0));
+
+          var cPick = Math.random();
+          if (cPick > 0.55) {
+            vpCol[i * 3] = 0.94; vpCol[i * 3 + 1] = 0.44; vpCol[i * 3 + 2] = 0.12;
+          } else if (cPick > 0.20) {
+            vpCol[i * 3] = 0.98; vpCol[i * 3 + 1] = 0.70; vpCol[i * 3 + 2] = 0.26;
+          } else {
+            vpCol[i * 3] = 0.92; vpCol[i * 3 + 1] = 0.90; vpCol[i * 3 + 2] = 0.88;
+          }
+        }
+
+        var vpGeo = new THREE.BufferGeometry();
+        vpGeo.setAttribute('position', new THREE.BufferAttribute(vpPos, 3));
+        vpGeo.setAttribute('color', new THREE.BufferAttribute(vpCol, 3));
+        vpGeo.setAttribute('aSize', new THREE.BufferAttribute(vpSizes, 1));
+        vpGeo.setAttribute('aAlpha', new THREE.BufferAttribute(vpAlphas, 1));
+
+        var vpMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+            uSizeScale: { value: isMobile ? 34.0 : 40.0 }
+          },
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: [
+            'attribute float aSize;',
+            'attribute float aAlpha;',
+            'attribute vec3 color;',
+            'uniform float uPixelRatio;',
+            'uniform float uSizeScale;',
+            'varying vec3 vColor;',
+            'varying float vAlpha;',
+            'void main() {',
+            '  vColor = color;',
+            '  vAlpha = aAlpha;',
+            '  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);',
+            '  float dist = max(1.5, -mvPosition.z);',
+            '  gl_PointSize = clamp(aSize * uPixelRatio * (uSizeScale / dist), 1.5, 36.0);',
+            '  gl_Position = projectionMatrix * mvPosition;',
+            '}'
+          ].join('\n'),
+          fragmentShader: [
+            'varying vec3 vColor;',
+            'varying float vAlpha;',
+            'void main() {',
+            '  vec2 uv = gl_PointCoord - vec2(0.5);',
+            '  float d = length(uv);',
+            '  if (d > 0.5) discard;',
+            '  float core = exp(-d * d * 36.0);',
+            '  float halo = exp(-d * d * 11.0) * 0.55;',
+            '  float edgeAA = 1.0 - smoothstep(0.40, 0.50, d);',
+            '  float alpha = clamp((core + halo) * edgeAA * vAlpha, 0.0, 1.0);',
+            '  gl_FragColor = vec4(mix(vColor, vec3(1.0, 0.96, 0.90), core * 0.45), alpha);',
+            '}'
+          ].join('\n')
+        });
+        var vortexParticles = new THREE.Points(vpGeo, vpMat);
+        vortexGroup.add(vortexParticles);
+
+        // ============================================================
+        // 3. VOLUMETRIC NEBULAE & SOLAR CORONA
+        // ============================================================
+        function makeGlowTexture(inner, mid, outer) {
+          var c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          var ctx = c.getContext('2d');
+          var g = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
+          g.addColorStop(0.0, inner);
+          g.addColorStop(0.35, mid);
+          g.addColorStop(1.0, outer);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 256);
+          return new THREE.CanvasTexture(c);
+        }
+
+        coronaTex = makeGlowTexture('rgba(255,220,170,0.9)', 'rgba(235,106,35,0.28)', 'rgba(7,8,10,0)');
+        var coronaSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: coronaTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.65
+        }));
+        coronaSprite.position.set(10.5, 5.8, -14.0);
+        coronaSprite.scale.set(22, 22, 1);
+        scene.add(coronaSprite);
+
+        nebulaTex = makeGlowTexture('rgba(238,152,0,0.16)', 'rgba(90,42,16,0.08)', 'rgba(7,8,10,0)');
+        [[-14, 7, -32, 34], [15, -5, -38, 38], [0, 4, -46, 42]].forEach(function (np) {
+          var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: nebulaTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.52
+          }));
+          sp.position.set(np[0], np[1], np[2]);
+          sp.scale.set(np[3], np[3] * 0.7, 1);
+          scene.add(sp);
+        });
+
+        // ============================================================
+        // 4. CIRCULAR GAUSSIAN LUMINOUS PARTICLE SHADER FACTORY
+        // ============================================================
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        function createLuminousParticleMaterial(sizeScale, coreSharpness, haloStrength) {
+          return new THREE.ShaderMaterial({
+            uniforms: {
+              uPixelRatio: { value: dpr },
+              uSizeScale: { value: sizeScale },
+              uCoreSharpness: { value: coreSharpness },
+              uHaloStrength: { value: haloStrength }
+            },
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            vertexShader: [
+              'attribute float aSize;',
+              'attribute float aAlpha;',
+              'attribute vec3 color;',
+              'uniform float uPixelRatio;',
+              'uniform float uSizeScale;',
+              'varying vec3 vColor;',
+              'varying float vAlpha;',
+              'void main() {',
+              '  vColor = color;',
+              '  vAlpha = aAlpha;',
+              '  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);',
+              '  float dist = max(1.5, -mvPosition.z);',
+              '  gl_PointSize = clamp(aSize * uPixelRatio * (uSizeScale / dist), 1.5, 42.0);',
+              '  gl_Position = projectionMatrix * mvPosition;',
+              '}'
+            ].join('\n'),
+            fragmentShader: [
+              'uniform float uCoreSharpness;',
+              'uniform float uHaloStrength;',
+              'varying vec3 vColor;',
+              'varying float vAlpha;',
+              'void main() {',
+              '  vec2 uv = gl_PointCoord - vec2(0.5);',
+              '  float d = length(uv);',
+              '  if (d > 0.5) discard;',
+              '  float core = exp(-d * d * uCoreSharpness);',
+              '  float halo = exp(-d * d * 11.0) * uHaloStrength;',
+              '  float edgeAA = 1.0 - smoothstep(0.40, 0.50, d);',
+              '  float alpha = clamp((core + halo) * edgeAA * vAlpha, 0.0, 1.0);',
+              '  vec3 finalCol = mix(vColor, vec3(1.0, 0.96, 0.90), core * 0.45);',
+              '  gl_FragColor = vec4(finalCol, alpha);',
+              '}'
+            ].join('\n')
+          });
+        }
+
+        // ============================================================
+        // 4B. DEEP-SPACE STARFIELD
+        // ============================================================
+        var starCount = isMobile ? 2200 : 3800;
+        var starPos = new Float32Array(starCount * 3);
+        var starCol = new Float32Array(starCount * 3);
+        var starSizes = new Float32Array(starCount);
+        var starAlphas = new Float32Array(starCount);
+
+        for (var s = 0; s < starCount; s++) {
+          var radius = 42 + Math.random() * 190;
+          var theta = Math.random() * Math.PI * 2;
+          var phi = Math.acos(2 * Math.random() - 1);
+          starPos[s * 3] = radius * Math.sin(phi) * Math.cos(theta);
+          starPos[s * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+          starPos[s * 3 + 2] = radius * Math.cos(phi) - 14;
+
+          var isBrightStar = Math.random() > 0.94;
+          starSizes[s] = isBrightStar ? (2.4 + Math.random() * 2.2) : (0.7 + Math.random() * 1.4);
+          starAlphas[s] = isBrightStar ? (0.78 + Math.random() * 0.22) : (0.32 + Math.random() * 0.48);
+
+          var temp = Math.random();
+          if (temp > 0.80) {
+            starCol[s * 3] = 0.96; starCol[s * 3 + 1] = 0.70; starCol[s * 3 + 2] = 0.38;
+          } else if (temp > 0.42) {
+            starCol[s * 3] = 0.86; starCol[s * 3 + 1] = 0.87; starCol[s * 3 + 2] = 0.90;
+          } else {
+            starCol[s * 3] = 0.62; starCol[s * 3 + 1] = 0.63; starCol[s * 3 + 2] = 0.66;
+          }
+        }
+        var starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+        starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSizes, 1));
+        starGeo.setAttribute('aAlpha', new THREE.BufferAttribute(starAlphas, 1));
+        scene.add(new THREE.Points(starGeo, createLuminousParticleMaterial(95.0, 44.0, 0.42)));
+
+        // ============================================================
+        // 5. REAL-TIME INTERACTIVE 3D COSMIC DUST + TRAILS
+        // ============================================================
+        var pCount = isMobile ? 750 : 1500;
+        var pPositions = new Float32Array(pCount * 3);
+        var pBase = new Float32Array(pCount * 3);
+        var pVel = new Float32Array(pCount * 3);
+        var pColors = new Float32Array(pCount * 3);
+        var pSizes = new Float32Array(pCount);
+        var pAlphas = new Float32Array(pCount);
+        var trailPositions = new Float32Array(pCount * 6);
+
+        for (var p = 0; p < pCount; p++) {
+          var px0 = (Math.random() - 0.5) * 26;
+          var py0 = (Math.random() - 0.5) * 15 + 0.5;
+          var pz0 = -22 + Math.random() * 14;
+
+          pBase[p * 3] = px0;
+          pBase[p * 3 + 1] = py0;
+          pBase[p * 3 + 2] = pz0;
+
+          pPositions[p * 3] = px0;
+          pPositions[p * 3 + 1] = py0;
+          pPositions[p * 3 + 2] = pz0;
+
+          trailPositions[p * 6] = px0;
+          trailPositions[p * 6 + 1] = py0;
+          trailPositions[p * 6 + 2] = pz0;
+          trailPositions[p * 6 + 3] = px0;
+          trailPositions[p * 6 + 4] = py0;
+          trailPositions[p * 6 + 5] = pz0;
+
+          var isDustMote = Math.random() > 0.25;
+          pSizes[p] = isDustMote ? (0.9 + Math.random() * 1.8) : (2.2 + Math.random() * 2.0);
+          pAlphas[p] = 0.35 + Math.random() * 0.55;
+
+          var pcPick = Math.random();
+          if (pcPick > 0.65) {
+            pColors[p * 3] = 0.94; pColors[p * 3 + 1] = 0.45; pColors[p * 3 + 2] = 0.14;
+          } else if (pcPick > 0.30) {
+            pColors[p * 3] = 0.98; pColors[p * 3 + 1] = 0.66; pColors[p * 3 + 2] = 0.22;
+          } else {
+            pColors[p * 3] = 0.92; pColors[p * 3 + 1] = 0.92; pColors[p * 3 + 2] = 0.95;
+          }
+        }
+
+        var pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+        pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSizes, 1));
+        pGeo.setAttribute('aAlpha', new THREE.BufferAttribute(pAlphas, 1));
+        var pMat = createLuminousParticleMaterial(isMobile ? 36.0 : 42.0, 34.0, 0.58);
+        scene.add(new THREE.Points(pGeo, pMat));
+
+        var trailGeo = new THREE.BufferGeometry();
+        trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPositions, 3));
+        var trailMat = new THREE.LineBasicMaterial({
+          color: 0xf4a261,
+          transparent: true,
+          opacity: 0.32,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        scene.add(new THREE.LineSegments(trailGeo, trailMat));
+
+        // ============================================================
+        // 6. CHOREOGRAPHED CAMERA CURVES & HYPERSPACE JUMP
+        // ============================================================
+        handleResize = function () {
+          if (isDisposed) return;
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight, false);
+        };
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        var camCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-4.8, 3.4, 2.2),
+          new THREE.Vector3(3.6, 2.4, -2.8),
+          new THREE.Vector3(0.8, 1.6, -7.8),
+          new THREE.Vector3(0.1, 2.1, -3.4)
+        ]);
+
+        var lookCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0.2, 1.35, -14.5),
+          new THREE.Vector3(0.2, 1.35, -14.5),
+          new THREE.Vector3(0.2, 1.35, -14.5),
+          new THREE.Vector3(0.2, 1.15, -14.5)
+        ]);
+
+        var raycaster = new THREE.Raycaster();
+        var mouseVec2 = new THREE.Vector2();
+        var btnVec2 = new THREE.Vector2();
+        var worldMouse = new THREE.Vector3();
+        var worldBtn = new THREE.Vector3();
+
+        continueBtn.addEventListener('click', function () {
+          if (isJumping) return;
+          isJumping = true;
+          jumpTime = 0;
+
+          for (var j = 0; j < pCount; j++) {
+            var dx = pPositions[j * 3] - camera.position.x;
+            var dy = pPositions[j * 3 + 1] - camera.position.y;
+            var len = Math.sqrt(dx * dx + dy * dy) + 0.001;
+            pVel[j * 3] += (dx / len) * 14.0;
+            pVel[j * 3 + 1] += (dy / len) * 14.0;
+            pVel[j * 3 + 2] += 18.0;
+          }
+
+          if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+            gsap.to(continueBtn, {
+              opacity: 0,
+              scale: 0.95,
+              duration: 0.45,
+              ease: 'power2.out',
+              onComplete: function () { continueBtn.style.pointerEvents = 'none'; }
+            });
+            gsap.to(primaryTitle, { opacity: 0, scale: 1.06, duration: 0.65, ease: 'power2.out' });
+            gsap.to(jumpVeil, {
+              opacity: 1,
+              duration: 1.1,
+              delay: 1.15,
+              ease: 'power2.in',
+              onComplete: cleanupAndRevealPortfolio
+            });
+          } else {
+            continueBtn.style.pointerEvents = 'none';
+            cleanupAndRevealPortfolio();
+          }
+        });
+
+        var lastTime = performance.now();
+        var elapsed = 0;
+
+        camera.position.copy(camCurve.getPoint(0));
+        camera.lookAt(lookCurve.getPoint(0));
+        renderer.render(scene, camera);
+
+        function animate(now) {
+          if (isDisposed) return;
+          rafId = requestAnimationFrame(animate);
+          var dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+
+          if (!prefersReducedMotion) {
+            elapsed += dt;
+            lensingArcMat.uniforms.uTime.value = elapsed;
+            fieldInner.mat.uniforms.uTime.value = elapsed;
+            fieldOuter.mat.uniforms.uTime.value = elapsed;
+            funnelMat.uniforms.uTime.value = elapsed;
+
+            fieldInner.mesh.rotation.y += dt * 0.14;
+            fieldInner.mesh.rotation.x += dt * 0.06;
+            fieldOuter.mesh.rotation.y -= dt * 0.09;
+            fieldOuter.mesh.rotation.z += dt * 0.05;
+            lensingArc.rotation.z += dt * 0.11;
+
+            var vpArr = vpGeo.attributes.position.array;
+            for (var vi = 0; vi < vortexPCount; vi++) {
+              var vr = vpMeta[vi * 3];
+              var vang = vpMeta[vi * 3 + 1] + dt * (1.15 / Math.pow(vr, 0.85));
+              vpMeta[vi * 3 + 1] = vang;
+              vpArr[vi * 3] = Math.cos(vang) * vr;
+              vpArr[vi * 3 + 2] = Math.sin(vang) * vr;
+            }
+            vpGeo.attributes.position.needsUpdate = true;
+
+            currentMouseX += (targetMouseX - currentMouseX) * 0.08;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+            mouseSpeed = Math.hypot(currentMouseX - prevMouseX, currentMouseY - prevMouseY) / Math.max(0.001, dt);
+            prevMouseX = currentMouseX;
+            prevMouseY = currentMouseY;
+
+            magX += (targetMagX - magX) * 0.14;
+            magY += (targetMagY - magY) * 0.14;
+            if (physicsActive && !isJumping) {
+              continueBtn.style.transform = 'translate3d(' + magX.toFixed(2) + 'px, ' + magY.toFixed(2) + 'px, 0)';
+            }
+
+            if (isJumping) {
+              jumpTime += dt;
+              camera.position.z -= dt * 18.0;
+              camera.fov = Math.min(95, camera.fov + dt * 28.0);
+              camera.updateProjectionMatrix();
+              pMat.uniforms.uSizeScale.value = Math.min(82.0, (isMobile ? 36.0 : 42.0) + jumpTime * 28.0);
+            } else {
+              var t = Math.max(0, Math.min(1, seqState.phaseProgress));
+              var pos = camCurve.getPoint(t);
+              var target = lookCurve.getPoint(t);
+
+              var driftX = Math.sin(elapsed * 0.22) * 0.22 + currentMouseX * 0.42;
+              var driftY = Math.cos(elapsed * 0.18) * 0.14 + currentMouseY * 0.26;
+
+              camera.position.set(pos.x + driftX, pos.y + driftY, pos.z);
+              camera.lookAt(target);
+
+              var baseFov = isMobile ? 54 : 46;
+              var targetFov = (t > 0.45 && t < 0.82) ? 60 : baseFov;
+              camera.fov += (targetFov - camera.fov) * 0.05;
+              camera.updateProjectionMatrix();
+            }
+
+            mouseVec2.set(currentMouseX, currentMouseY);
+            raycaster.setFromCamera(mouseVec2, camera);
+
+            if (isHoveringBtn) {
+              var rect = continueBtn.getBoundingClientRect();
+              btnVec2.set(
+                ((rect.left + rect.width * 0.5) / window.innerWidth) * 2 - 1,
+                -(((rect.top + rect.height * 0.5) / window.innerHeight) * 2 - 1)
+              );
+            }
+
+            var pArr = pGeo.attributes.position.array;
+            var tArr = trailGeo.attributes.position.array;
+            var trailGain = Math.min(2.2, 0.4 + mouseSpeed * 0.25);
+
+            for (var pi = 0; pi < pCount; pi++) {
+              var idx = pi * 3;
+              var px = pArr[idx];
+              var py = pArr[idx + 1];
+              var pz = pArr[idx + 2];
+
+              var orbitAngle = elapsed * 0.08 + pi * 0.013;
+              var bx = pBase[idx] + Math.sin(orbitAngle) * 0.35;
+              var by = pBase[idx + 1] + Math.cos(orbitAngle * 0.8) * 0.25;
+              var bz = pBase[idx + 2];
+
+              var vx = pVel[idx] + (bx - px) * 2.4 * dt;
+              var vy = pVel[idx + 1] + (by - py) * 2.4 * dt;
+              var vz = pVel[idx + 2] + (bz - pz) * 2.4 * dt;
+
+              if (physicsActive && pointerActive && !isJumping) {
+                var depthDist = Math.max(2.0, camera.position.z - pz);
+                worldMouse.copy(raycaster.ray.origin).addScaledVector(raycaster.ray.direction, depthDist);
+
+                var pdx = px - worldMouse.x;
+                var pdy = py - worldMouse.y;
+                var distSq = pdx * pdx + pdy * pdy;
+                var rad = 3.8;
+                if (distSq < rad * rad && distSq > 0.0001) {
+                  var dist = Math.sqrt(distSq);
+                  var depthWeight = Math.min(1.6, 8.0 / depthDist);
+                  var force = (1.0 - dist / rad) * 14.0 * depthWeight * dt;
+                  vx += (pdx / dist) * force;
+                  vy += (pdy / dist) * force;
+                  vz += (Math.random() - 0.5) * force * 0.3;
+                }
+
+                if (isHoveringBtn) {
+                  raycaster.setFromCamera(btnVec2, camera);
+                  worldBtn.copy(raycaster.ray.origin).addScaledVector(raycaster.ray.direction, depthDist);
+                  var bdx = px - worldBtn.x;
+                  var bdy = py - worldBtn.y;
+                  var bDist = Math.sqrt(bdx * bdx + bdy * bdy);
+                  if (bDist < 4.2 && bDist > 0.1) {
+                    var swirl = (1.0 - bDist / 4.2) * 8.0 * dt;
+                    vx += (-bdy / bDist) * swirl;
+                    vy += (bdx / bDist) * swirl;
+                  }
+                }
+              }
+
+              vx *= 0.91;
+              vy *= 0.91;
+              vz *= 0.91;
+
+              var nx = px + vx * dt;
+              var ny = py + vy * dt;
+              var nz = pz + vz * dt;
+
+              pArr[idx] = nx;
+              pArr[idx + 1] = ny;
+              pArr[idx + 2] = nz;
+              pVel[idx] = vx;
+              pVel[idx + 1] = vy;
+              pVel[idx + 2] = vz;
+
+              var tIdx = pi * 6;
+              tArr[tIdx] = nx;
+              tArr[tIdx + 1] = ny;
+              tArr[tIdx + 2] = nz;
+              tArr[tIdx + 3] = nx - vx * dt * trailGain * 2.2;
+              tArr[tIdx + 4] = ny - vy * dt * trailGain * 2.2;
+              tArr[tIdx + 5] = nz - vz * dt * trailGain * 2.2;
+            }
+
+            pGeo.attributes.position.needsUpdate = true;
+            trailGeo.attributes.position.needsUpdate = true;
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        rafId = requestAnimationFrame(animate);
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLoader);
+        document.addEventListener('DOMContentLoaded', initHyperspaceIntro);
       } else {
-        initLoader();
+        initHyperspaceIntro();
       }
     })();
 
-    // NAVBAR MIRROR SCROLL ANIMATION
-    (function () {
-      var lastY = window.scrollY;
-      var ticking = false;
-      window.addEventListener('scroll', function () {
-        if (!ticking) {
-          window.requestAnimationFrame(function () {
-            var currentY = window.scrollY;
-            var nav = document.getElementById('navbar');
-            if (nav) {
-              if (currentY > lastY && currentY > 50) {
-                nav.classList.add('scroll-down');
-                nav.classList.remove('scroll-up');
-              } else if (currentY < lastY) {
-                nav.classList.remove('scroll-down');
-                nav.classList.add('scroll-up');
-              }
-            }
-            lastY = currentY;
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
-    })();
   </script>
 </body>
 
