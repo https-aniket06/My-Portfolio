@@ -207,6 +207,7 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 104px;
+      overflow-x: clip;
     }
 
     body {
@@ -1692,6 +1693,860 @@
       }
     }
 
+    /* EXPERIENCE / CAREER JOURNEY — PHASE 06 */
+    #timeline {
+      position: relative;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .journey-head {
+      max-width: 720px;
+      margin-bottom: 64px;
+    }
+
+    .journey-head h2 {
+      font-size: clamp(32px, 4.8vw, 56px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .journey-track {
+      position: relative;
+      padding-left: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .journey-rail {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .journey-rail-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent) 0%, #ee9800 65%, rgba(255, 255, 255, 0.25) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+
+    .journey-chapter {
+      position: relative;
+      padding: 34px 38px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(22, 22, 27, 0.72) 0%, rgba(12, 12, 15, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 22px 54px -20px rgba(0, 0, 0, 0.78);
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .journey-chapter.is-current {
+      border-color: rgba(255, 90, 31, 0.34);
+      background: linear-gradient(155deg, rgba(28, 22, 20, 0.8) 0%, rgba(12, 12, 15, 0.94) 100%);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 24px 60px -18px rgba(0, 0, 0, 0.85),
+        0 0 36px -14px rgba(255, 90, 31, 0.2);
+    }
+
+    .journey-chapter:hover {
+      border-color: rgba(255, 90, 31, 0.45);
+      transform: translateX(4px);
+    }
+
+    .journey-node {
+      position: absolute;
+      left: -44px;
+      top: 38px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0d0d10;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 0 4px var(--bg-soft);
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .journey-chapter.is-current .journey-node,
+    .journey-chapter:hover .journey-node {
+      background: var(--accent);
+      border-color: #ffb695;
+      box-shadow: 0 0 0 4px var(--bg-soft), 0 0 16px rgba(255, 90, 31, 0.65);
+    }
+
+    .journey-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .journey-date-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journey-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .journey-chapter-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .journey-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(255, 90, 31, 0.12);
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      color: var(--accent);
+    }
+
+    .journey-badge.muted {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-dim);
+    }
+
+    .journey-role {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .journey-org {
+      font-size: 15.5px;
+      color: rgba(247, 246, 242, 0.78);
+      margin-bottom: 20px;
+    }
+
+    .journey-details {
+      color: var(--text-dim);
+      font-size: 14.5px;
+      line-height: 1.68;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .journey-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .journey-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-dim);
+    }
+
+    .journey-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .journey-metric-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .journey-metric-val {
+      font-family: 'Archivo', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .journey-metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .journey-track {
+        padding-left: 34px;
+        gap: 24px;
+      }
+
+      .journey-rail {
+        left: 9px;
+      }
+
+      .journey-node {
+        left: -31px;
+        top: 28px;
+        width: 12px;
+        height: 12px;
+      }
+
+      .journey-chapter {
+        padding: 24px 22px;
+      }
+
+      .journey-metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .journey-rail-fill {
+        transform: scaleY(1) !important;
+      }
+
+      .journey-chapter {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* EXPERIENCE / CAREER JOURNEY — PHASE 06 */
+    #timeline {
+      position: relative;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .journey-head {
+      max-width: 720px;
+      margin-bottom: 64px;
+    }
+
+    .journey-head h2 {
+      font-size: clamp(32px, 4.8vw, 56px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .journey-track {
+      position: relative;
+      padding-left: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .journey-rail {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .journey-rail-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent) 0%, #ee9800 65%, rgba(255, 255, 255, 0.25) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+
+    .journey-chapter {
+      position: relative;
+      padding: 34px 38px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(22, 22, 27, 0.72) 0%, rgba(12, 12, 15, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 22px 54px -20px rgba(0, 0, 0, 0.78);
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .journey-chapter.is-current {
+      border-color: rgba(255, 90, 31, 0.34);
+      background: linear-gradient(155deg, rgba(28, 22, 20, 0.8) 0%, rgba(12, 12, 15, 0.94) 100%);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 24px 60px -18px rgba(0, 0, 0, 0.85),
+        0 0 36px -14px rgba(255, 90, 31, 0.2);
+    }
+
+    .journey-chapter:hover {
+      border-color: rgba(255, 90, 31, 0.45);
+      transform: translateX(4px);
+    }
+
+    .journey-node {
+      position: absolute;
+      left: -44px;
+      top: 38px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0d0d10;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 0 4px var(--bg-soft);
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .journey-chapter.is-current .journey-node,
+    .journey-chapter:hover .journey-node {
+      background: var(--accent);
+      border-color: #ffb695;
+      box-shadow: 0 0 0 4px var(--bg-soft), 0 0 16px rgba(255, 90, 31, 0.65);
+    }
+
+    .journey-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .journey-date-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journey-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .journey-chapter-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .journey-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(255, 90, 31, 0.12);
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      color: var(--accent);
+    }
+
+    .journey-badge.muted {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-dim);
+    }
+
+    .journey-role {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .journey-org {
+      font-size: 15.5px;
+      color: rgba(247, 246, 242, 0.78);
+      margin-bottom: 20px;
+    }
+
+    .journey-details {
+      color: var(--text-dim);
+      font-size: 14.5px;
+      line-height: 1.68;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .journey-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .journey-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-dim);
+    }
+
+    .journey-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .journey-metric-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .journey-metric-val {
+      font-family: 'Archivo', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .journey-metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .journey-track {
+        padding-left: 34px;
+        gap: 24px;
+      }
+
+      .journey-rail {
+        left: 9px;
+      }
+
+      .journey-node {
+        left: -31px;
+        top: 28px;
+        width: 12px;
+        height: 12px;
+      }
+
+      .journey-chapter {
+        padding: 24px 22px;
+      }
+
+      .journey-metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .journey-rail-fill {
+        transform: scaleY(1) !important;
+      }
+
+      .journey-chapter {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* ACHIEVEMENTS & RECOGNITION — PHASE 07 */
+    #achievements {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ach-head {
+      max-width: 720px;
+      margin-bottom: 58px;
+    }
+
+    .ach-head h2 {
+      font-size: clamp(32px, 4.8vw, 54px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .ach-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .ach-item {
+      position: relative;
+      border-radius: 18px;
+      padding: 36px;
+      background: linear-gradient(155deg, rgba(22, 22, 27, 0.74) 0%, rgba(11, 11, 14, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 24px 56px -20px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .ach-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 90, 31, 0.12), transparent 65%);
+      transition: opacity 0.35s ease;
+    }
+
+    .ach-item:hover::before {
+      opacity: 1;
+    }
+
+    .ach-item:hover {
+      border-color: rgba(255, 90, 31, 0.38);
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11), 0 28px 66px -18px rgba(0, 0, 0, 0.88);
+    }
+
+    .ach-item.is-featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+      padding: 44px;
+      border-color: rgba(255, 90, 31, 0.28);
+      background: linear-gradient(155deg, rgba(28, 22, 19, 0.78) 0%, rgba(11, 11, 14, 0.94) 100%);
+    }
+
+    .ach-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ach-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 100px;
+      background: rgba(255, 90, 31, 0.12);
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      color: var(--accent);
+    }
+
+    .ach-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-faint);
+      letter-spacing: 0.06em;
+    }
+
+    .ach-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .ach-item:not(.is-featured) .ach-title {
+      font-size: clamp(20px, 2.4vw, 26px);
+    }
+
+    .ach-org {
+      font-size: 15px;
+      color: rgba(247, 246, 242, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .ach-desc {
+      color: var(--text-dim);
+      font-size: 14.5px;
+      line-height: 1.7;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .ach-emblem-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      position: relative;
+    }
+
+    .ach-emblem {
+      width: 190px;
+      height: 190px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ach-item:hover .ach-emblem {
+      transform: rotate(8deg) scale(1.04);
+    }
+
+    .ach-mini-mark {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      opacity: 0.88;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ach-item:hover .ach-mini-mark {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 900px) {
+      .ach-bento {
+        grid-template-columns: 1fr;
+      }
+
+      .ach-item.is-featured {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px;
+      }
+
+      .ach-emblem-wrap {
+        min-height: 140px;
+      }
+
+      .ach-emblem {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ach-item,
+      .ach-item.is-featured {
+        padding: 24px;
+      }
+    }
+
+    /* ACHIEVEMENTS & RECOGNITION — PHASE 07 */
+    #achievements {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ach-head {
+      max-width: 720px;
+      margin-bottom: 58px;
+    }
+
+    .ach-head h2 {
+      font-size: clamp(32px, 4.8vw, 54px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .ach-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .ach-item {
+      position: relative;
+      border-radius: 18px;
+      padding: 36px;
+      background: linear-gradient(155deg, rgba(22, 22, 27, 0.74) 0%, rgba(11, 11, 14, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 24px 56px -20px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .ach-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 90, 31, 0.12), transparent 65%);
+      transition: opacity 0.35s ease;
+    }
+
+    .ach-item:hover::before {
+      opacity: 1;
+    }
+
+    .ach-item:hover {
+      border-color: rgba(255, 90, 31, 0.38);
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11), 0 28px 66px -18px rgba(0, 0, 0, 0.88);
+    }
+
+    .ach-item.is-featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+      padding: 44px;
+      border-color: rgba(255, 90, 31, 0.28);
+      background: linear-gradient(155deg, rgba(28, 22, 19, 0.78) 0%, rgba(11, 11, 14, 0.94) 100%);
+    }
+
+    .ach-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ach-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 100px;
+      background: rgba(255, 90, 31, 0.12);
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      color: var(--accent);
+    }
+
+    .ach-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-faint);
+      letter-spacing: 0.06em;
+    }
+
+    .ach-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .ach-item:not(.is-featured) .ach-title {
+      font-size: clamp(20px, 2.4vw, 26px);
+    }
+
+    .ach-org {
+      font-size: 15px;
+      color: rgba(247, 246, 242, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .ach-desc {
+      color: var(--text-dim);
+      font-size: 14.5px;
+      line-height: 1.7;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .ach-emblem-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      position: relative;
+    }
+
+    .ach-emblem {
+      width: 190px;
+      height: 190px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ach-item:hover .ach-emblem {
+      transform: rotate(8deg) scale(1.04);
+    }
+
+    .ach-mini-mark {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      opacity: 0.88;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ach-item:hover .ach-mini-mark {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 900px) {
+      .ach-bento {
+        grid-template-columns: 1fr;
+      }
+
+      .ach-item.is-featured {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px;
+      }
+
+      .ach-emblem-wrap {
+        min-height: 140px;
+      }
+
+      .ach-emblem {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ach-item,
+      .ach-item.is-featured {
+        padding: 24px;
+      }
+    }
+
     /* TERMINAL WINDOW (career / achievements) */
     .terminal-window {
       background: var(--surface);
@@ -1828,45 +2683,234 @@
     }
 
     /* CONTACT */
+    /* CONTACT & FOOTER — PHASE 08 CINEMATIC CLOSING CHAPTER */
     .contact-section {
-      text-align: center;
+      position: relative;
+      padding: 130px 0 96px;
+      overflow: hidden;
+      isolation: isolate;
+      background: radial-gradient(ellipse 70% 55% at var(--cx, 50%) var(--cy, 35%), rgba(235, 106, 35, 0.085) 0%, rgba(10, 10, 12, 0.2) 55%, var(--bg) 100%);
     }
 
-    .contact-section .section-head {
-      margin: 0 auto 40px;
-      text-align: center;
+    .contact-editorial {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 64px;
+      align-items: end;
     }
 
-    .contact-links {
+    .contact-lead {
+      min-width: 0;
+    }
+
+    .contact-headline {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(38px, 6.2vw, 76px);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .contact-headline .accent-dot {
+      color: var(--accent);
+    }
+
+    .contact-copy {
+      color: var(--text-dim);
+      font-size: 17px;
+      line-height: 1.72;
+      max-width: 520px;
+      margin-bottom: 34px;
+    }
+
+    .contact-primary-row {
       display: flex;
-      justify-content: center;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
     }
 
-    footer {
-      border-top: 1px solid var(--border-soft);
-      padding: 34px 0;
-      display: flex;
-      justify-content: space-between;
+    .contact-copy-btn {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.025);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-copy-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+      background: var(--accent-dim);
+      transform: translateY(-2px);
+    }
+
+    .contact-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-channel-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+
+    .contact-channel-link:hover {
+      border-bottom-color: rgba(255, 90, 31, 0.5);
+      padding-left: 12px;
+    }
+
+    .contact-channel-label {
+      font-family: 'Archivo', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      transition: color 0.25s ease;
+    }
+
+    .contact-channel-link:hover .contact-channel-label {
+      color: var(--accent);
+    }
+
+    .contact-channel-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-channel-meta svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .contact-channel-link:hover .contact-channel-meta svg {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      position: relative;
+      background: #07080a;
+      padding: 36px 0 44px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--text-faint);
       text-transform: uppercase;
-      letter-spacing: .02em;
+      letter-spacing: 0.04em;
     }
 
-    @media (max-width:640px) {
+    .footer-horizon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 25%, rgba(235, 106, 35, 0.55) 50%, rgba(255, 255, 255, 0.12) 75%, transparent 100%);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-sep {
+      color: rgba(255, 255, 255, 0.18);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--text-dim);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .back-to-top:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-dim);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .contact-editorial {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+
+    @media (max-width: 640px) {
       section {
         padding: 76px 0;
       }
 
-      footer {
-        justify-content: center;
-        text-align: center;
+      .contact-section {
+        padding: 88px 0 68px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -2598,65 +3642,153 @@
       </div>
     </section>
 
-    <!-- CAREER LOG -->
-    <section id="timeline" style="background:var(--bg-soft);">
+    <!-- CAREER JOURNEY -->
+    <section id="timeline">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="journey-head journey-anim-head">
           <span class="eyebrow">// career-log</span>
           <h2>Where I've Been</h2>
         </div>
-        <div class="terminal-window">
-          <div class="term-bar">
-            <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
-            <span class="term-title mono">career.log</span>
+
+        <div class="journey-track">
+          <div class="journey-rail" aria-hidden="true">
+            <div class="journey-rail-fill" id="journey-rail-fill"></div>
           </div>
-          <div class="term-body mono">
-            <div class="term-row"><span class="prompt-arrow">$</span>cat education.log</div>
-            <div class="term-row out"><span class="tag">2024&ndash;2028</span>B.Tech, CSE (Data Science) &mdash; DRIEMS University,
-              Cuttack <span class="tag status">ONGOING</span></div>
-            <div class="term-row out dim">&gt; Coursework: DBMS, Data Structures, Statistical Modeling, Machine Learning
+
+          <!-- Chapter 01: Current Education -->
+          <article class="journey-chapter is-current">
+            <span class="journey-node" aria-hidden="true"></span>
+            <div class="journey-top">
+              <div class="journey-date-group">
+                <span class="journey-chapter-num">Chapter 01</span>
+                <span class="journey-date">2024&ndash;2028</span>
+              </div>
+              <span class="journey-badge">ONGOING</span>
             </div>
-            <div class="term-row"><span class="prompt-arrow">$</span>cat experience.log</div>
-            <div class="term-row out"><span class="tag">Aug&ndash;Sep 2025</span>Data Science Intern &mdash; Codtech IT Solutions
-              Pvt. Ltd. <span class="tag status">REMOTE</span></div>
-            <div class="term-row out dim">&gt; Improved decision efficiency ~20%, cut reporting time ~30%, saved 15+
-              hrs/week via automation</div>
-            <div class="term-row"><span class="prompt-arrow">$</span>cat education.log --archived</div>
-            <div class="term-row out"><span class="tag">2021&ndash;2023</span>Secondary Schooling, Science Stream &mdash; Chitalo
-              Mohavidyalaya, Odisha</div>
-            <div class="term-row"><span class="prompt-arrow">$</span>_</div>
-          </div>
+            <h3 class="journey-role">B.Tech, CSE (Data Science)</h3>
+            <div class="journey-org">DRIEMS University, Cuttack</div>
+            <div class="journey-details">
+              <span>Coursework:</span>
+              <div class="journey-tags">
+                <span class="journey-tag">DBMS</span>
+                <span class="journey-tag">Data Structures</span>
+                <span class="journey-tag">Statistical Modeling</span>
+                <span class="journey-tag">Machine Learning</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 02: Industry Internship -->
+          <article class="journey-chapter">
+            <span class="journey-node" aria-hidden="true"></span>
+            <div class="journey-top">
+              <div class="journey-date-group">
+                <span class="journey-chapter-num">Chapter 02</span>
+                <span class="journey-date">Aug&ndash;Sep 2025</span>
+              </div>
+              <span class="journey-badge">REMOTE</span>
+            </div>
+            <h3 class="journey-role">Data Science Intern</h3>
+            <div class="journey-org">Codtech IT Solutions Pvt. Ltd.</div>
+            <div class="journey-details">
+              <div class="journey-metrics">
+                <div class="journey-metric-box">
+                  <div class="journey-metric-val">~20%</div>
+                  <div class="journey-metric-label">Improved decision efficiency</div>
+                </div>
+                <div class="journey-metric-box">
+                  <div class="journey-metric-val">~30%</div>
+                  <div class="journey-metric-label">Cut reporting time</div>
+                </div>
+                <div class="journey-metric-box">
+                  <div class="journey-metric-val">15+ hrs/wk</div>
+                  <div class="journey-metric-label">Saved via automation</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 03: Secondary Schooling -->
+          <article class="journey-chapter">
+            <span class="journey-node" aria-hidden="true"></span>
+            <div class="journey-top">
+              <div class="journey-date-group">
+                <span class="journey-chapter-num">Chapter 03</span>
+                <span class="journey-date">2021&ndash;2023</span>
+              </div>
+              <span class="journey-badge muted">ARCHIVED</span>
+            </div>
+            <h3 class="journey-role">Secondary Schooling, Science Stream</h3>
+            <div class="journey-org">Chitalo Mohavidyalaya, Odisha</div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS LOG -->
+    <!-- ACHIEVEMENTS & RECOGNITION -->
     <section id="achievements">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="ach-head ach-anim-head">
           <span class="eyebrow">// achievements</span>
           <h2>Recognition &amp; Credentials</h2>
         </div>
-        <div class="terminal-window">
-          <div class="term-bar">
-            <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
-            <span class="term-title mono">achievements.log</span>
-          </div>
-          <div class="term-body mono">
-            <div class="term-row"><span class="prompt-arrow">$</span>cat awards.log</div>
-            <div class="term-row out">&#x1F3C6; <span class="tag status">TOP CODER</span> DRIEMS University &mdash; District
-              Collectorate of Cuttack</div>
-            <div class="term-row out dim">&gt; Honored under the MSME Initiative (Govt. of India) &amp; Govt. of Odisha
-              · Dec 2025</div>
-            <div class="term-row"><span class="prompt-arrow">$</span>cat certifications.log</div>
-            <div class="term-row out">&#x1F9E0; AI &amp; ML Technical Workshop &mdash; IIT Roorkee <span class="tag">Feb
-                2026</span></div>
-            <div class="term-row out dim">&gt; 2-day hands-on workshop, invited to solve problems for gov't &amp;
-              industry partners</div>
-            <div class="term-row out">&#x1F4CA; AI/ML Training Program &mdash; CTTC, Bhubaneswar</div>
-            <div class="term-row out dim">&gt; Structured training covering AI &amp; Machine Learning fundamentals</div>
-            <div class="term-row"><span class="prompt-arrow">$</span>_</div>
-          </div>
+
+        <div class="ach-bento">
+          <!-- 01: Featured Recognition -->
+          <article class="ach-item is-featured">
+            <div>
+              <div class="ach-meta">
+                <span class="ach-badge">TOP CODER</span>
+                <span class="ach-date">Dec 2025</span>
+              </div>
+              <h3 class="ach-title">Top Coder Recognition</h3>
+              <div class="ach-org">DRIEMS University &mdash; District Collectorate of Cuttack</div>
+              <p class="ach-desc">Honored under the MSME Initiative (Govt. of India) &amp; Govt. of Odisha.</p>
+            </div>
+            <div class="ach-emblem-wrap" aria-hidden="true">
+              <svg class="ach-emblem" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="88" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4 6" />
+                <circle cx="100" cy="100" r="68" stroke="rgba(255,90,31,0.45)" stroke-width="1.2" />
+                <polygon points="100,26 164,63 164,137 100,174 36,137 36,63" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+                <polygon points="100,46 146,73 146,127 100,154 54,127 54,73" stroke="#ff5a1f" stroke-width="1.5" fill="rgba(255,90,31,0.06)" />
+                <path d="M84 92L74 100L84 108M116 92L126 100L116 108M104 86L96 114" stroke="#f7f6f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </article>
+
+          <!-- 02: IIT Roorkee Workshop -->
+          <article class="ach-item">
+            <svg class="ach-mini-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <circle cx="24" cy="24" r="10" stroke="#ff5a1f" stroke-width="1.5" />
+              <circle cx="24" cy="10" r="2.5" fill="#ee9800" />
+              <circle cx="36" cy="30" r="2.5" fill="#f7f6f2" />
+              <circle cx="12" cy="30" r="2.5" fill="#f7f6f2" />
+            </svg>
+            <div class="ach-meta">
+              <span class="ach-badge">Workshop</span>
+              <span class="ach-date">Feb 2026</span>
+            </div>
+            <h3 class="ach-title">AI &amp; ML Technical Workshop</h3>
+            <div class="ach-org">IIT Roorkee</div>
+            <p class="ach-desc">2-day hands-on workshop, invited to solve problems for gov't &amp; industry partners.</p>
+          </article>
+
+          <!-- 03: CTTC Bhubaneswar Training -->
+          <article class="ach-item">
+            <svg class="ach-mini-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="32" height="32" rx="6" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <rect x="16" y="16" width="16" height="16" rx="2" stroke="#ff5a1f" stroke-width="1.5" />
+              <path d="M24 8V16M24 32V40M8 24H16M32 24H40" stroke="rgba(238,152,0,0.7)" stroke-width="1.2" />
+            </svg>
+            <div class="ach-meta">
+              <span class="ach-badge">Training</span>
+              <span class="ach-date">Certification</span>
+            </div>
+            <h3 class="ach-title">AI/ML Training Program</h3>
+            <div class="ach-org">CTTC, Bhubaneswar</div>
+            <p class="ach-desc">Structured training covering AI &amp; Machine Learning fundamentals.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -2664,28 +3796,63 @@
     <!-- CONTACT -->
     <section id="contact" class="contact-section">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">// contact</span>
-          <h2>Let's Build Something.</h2>
-          <p>Have an internship opening, a project idea, or just want to talk data &amp; code? My inbox is open.</p>
-        </div>
-        <div class="contact-links reveal">
-          <a href="mailto:netcamcafe928@gmail.com" class="btn btn-primary">Email Me</a>
-          <a href="https://github.com/https-aniket06" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
-          <a href="https://www.linkedin.com/in/aniket-parida-4350b9352/" target="_blank" rel="noopener noreferrer"
-            class="btn btn-ghost">LinkedIn</a>
-          <a href="Aniket_Parida_Resume.pdf" download class="btn btn-ghost">Resume</a>
+        <div class="contact-editorial">
+          <div class="contact-lead contact-anim-item">
+            <span class="eyebrow">// contact</span>
+            <h2 class="contact-headline">Let's Build Something<span class="accent-dot">.</span></h2>
+            <p class="contact-copy">Have an internship opening, a project idea, or just want to talk data &amp; code? My inbox is open.</p>
+            <div class="contact-primary-row">
+              <a href="mailto:netcamcafe928@gmail.com" class="btn btn-primary">Email Me
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </a>
+              <button type="button" class="contact-copy-btn" id="copy-email-btn" data-email="netcamcafe928@gmail.com">
+                <span>netcamcafe928@gmail.com</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-channels contact-anim-item">
+            <a href="https://github.com/https-aniket06" target="_blank" rel="noopener noreferrer" class="contact-channel-link">
+              <span class="contact-channel-label">GitHub</span>
+              <span class="contact-channel-meta">@https-aniket06
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+            <a href="https://www.linkedin.com/in/aniket-parida-4350b9352/" target="_blank" rel="noopener noreferrer" class="contact-channel-link">
+              <span class="contact-channel-label">LinkedIn</span>
+              <span class="contact-channel-meta">Profile
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+            <a href="Aniket_Parida_Resume.pdf" download class="contact-channel-link">
+              <span class="contact-channel-label">Resume</span>
+              <span class="contact-channel-meta">PDF
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
-    <div class="container"
-      style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <span>© 2026 Aniket Parida.</span>
-      <span>Jajpur, Odisha, India</span>
+  <footer class="site-footer">
+    <div class="footer-horizon" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>© 2026 Aniket Parida.</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>Jajpur, Odisha, India</span>
+      </div>
+      <div class="footer-actions">
+        <a href="mailto:netcamcafe928@gmail.com" class="footer-link">Email</a>
+        <a href="https://github.com/https-aniket06" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/aniket-parida-4350b9352/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">Back to Top &uarr;</button>
+      </div>
     </div>
   </footer>
 
@@ -2773,16 +3940,6 @@
       window.addEventListener('portfolio:ready', triggerHeroEntrance, { once: true });
     }
 
-    // ---------- Live IST clock ----------
-    function updateClock() {
-      var el = document.getElementById('live-clock');
-      if (!el) return;
-      var opts = { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' };
-      el.textContent = new Intl.DateTimeFormat('en-US', opts).format(new Date()).toLowerCase() + ' ist';
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
     // ---------- Typewriter ----------
     var typeEl = document.getElementById('typewriter');
     var roles = ['Full-Stack Developer', 'Data Science Enthusiast', 'AI/ML Builder', 'Problem Solver', 'Open Source Contributor'];
@@ -2802,7 +3959,11 @@
         setTimeout(typeLoop, 80);
       }
     }
-    setTimeout(typeLoop, 1200);
+    if (prefersReducedMotion) {
+      if (typeEl) typeEl.textContent = roles[0];
+    } else {
+      setTimeout(typeLoop, 1200);
+    }
 
     // ---------- Navbar scroll + active link ----------
     var _navbarEl = document.getElementById('navbar');
@@ -2817,6 +3978,9 @@
       sections.forEach(function (s) {
         if (window.scrollY >= s.offsetTop - 130) current = s.id;
       });
+      if (sections.length && (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+        current = sections[sections.length - 1].id;
+      }
       navAnchors.forEach(function (a) {
         a.classList.toggle('active', a.getAttribute('href') === '#' + current);
       });
@@ -2846,18 +4010,6 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(function (r) { observer.observe(r); });
-
-    // ---------- Terminal window reveal ----------
-    var termWindows = document.querySelectorAll('.terminal-window');
-    var termObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          termObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    termWindows.forEach(function (tw) { termObserver.observe(tw); });
 
   </script>
 
@@ -5458,6 +6610,185 @@
       } else {
         initProjectsShowcase();
       }
+    })();
+
+    // PHASE 06: CAREER JOURNEY — SCROLL-DRIVEN PROGRESSION & CHAPTER REVEALS
+    (function () {
+      'use strict';
+
+      function initCareerJourney() {
+        var section = document.getElementById('timeline');
+        if (!section) return;
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var railFill = document.getElementById('journey-rail-fill');
+        var head = section.querySelector('.journey-anim-head');
+        var chapters = Array.from(section.querySelectorAll('.journey-chapter'));
+
+        if (reducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+          if (railFill) railFill.style.transform = 'scaleY(1)';
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (head) {
+          gsap.fromTo(head, { opacity: 0, y: 24 }, {
+            opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: head, start: 'top 82%', once: true }
+          });
+        }
+
+        if (railFill) {
+          gsap.fromTo(railFill, { scaleY: 0 }, {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section.querySelector('.journey-track'),
+              start: 'top 75%',
+              end: 'bottom 68%',
+              scrub: 0.5
+            }
+          });
+        }
+
+        chapters.forEach(function (ch) {
+          gsap.fromTo(ch, { opacity: 0, y: 26 }, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: ch, start: 'top 84%', once: true }
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCareerJourney);
+      } else {
+        initCareerJourney();
+      }
+    })();
+
+    // PHASE 07: ACHIEVEMENTS & RECOGNITION — EDITORIAL REVEALS & HOVER ILLUMINATION
+    (function () {
+      'use strict';
+
+      function initAchievementsSection() {
+        var section = document.getElementById('achievements');
+        if (!section) return;
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var head = section.querySelector('.ach-anim-head');
+        var items = Array.from(section.querySelectorAll('.ach-item'));
+
+        items.forEach(function (item) {
+          item.addEventListener('pointermove', function (e) {
+            var r = item.getBoundingClientRect();
+            item.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+            item.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+          }, { passive: true });
+        });
+
+        if (reducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (head) {
+          gsap.fromTo(head, { opacity: 0, y: 24 }, {
+            opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: head, start: 'top 82%', once: true }
+          });
+        }
+
+        if (items.length) {
+          gsap.fromTo(items, { opacity: 0, y: 28 }, {
+            opacity: 1, y: 0, duration: 0.85, stagger: 0.14, ease: 'power3.out',
+            scrollTrigger: { trigger: section.querySelector('.ach-bento'), start: 'top 82%', once: true }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAchievementsSection);
+      } else {
+        initAchievementsSection();
+      }
+    })();
+
+    // PHASE 08: CONTACT & FOOTER — EDITORIAL REVEALS, COPY EMAIL & BACK TO TOP
+    (function () {
+      'use strict';
+
+      function initContactFooter() {
+        var contact = document.getElementById('contact');
+        var copyBtn = document.getElementById('copy-email-btn');
+        var backToTop = document.getElementById('back-to-top');
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (contact && !reducedMotion) {
+          contact.addEventListener('pointermove', function (e) {
+            var r = contact.getBoundingClientRect();
+            var x = ((e.clientX - r.left) / (r.width || 1)) * 100;
+            var y = ((e.clientY - r.top) / (r.height || 1)) * 100;
+            contact.style.setProperty('--cx', x.toFixed(1) + '%');
+            contact.style.setProperty('--cy', y.toFixed(1) + '%');
+          }, { passive: true });
+        }
+
+        if (copyBtn) {
+          var copyTimer = null;
+          copyBtn.addEventListener('click', function () {
+            var email = copyBtn.getAttribute('data-email') || 'netcamcafe928@gmail.com';
+            var labelEl = copyBtn.querySelector('span');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).catch(function () {});
+            }
+            copyBtn.classList.add('copied');
+            if (labelEl) labelEl.textContent = 'Copied email';
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyBtn.classList.remove('copied');
+              if (labelEl) labelEl.textContent = email;
+            }, 1800);
+          });
+        }
+
+        if (backToTop) {
+          backToTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+          });
+        }
+
+        if (!reducedMotion && contact && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          var items = contact.querySelectorAll('.contact-anim-item');
+          if (items.length) {
+            gsap.fromTo(items, { opacity: 0, y: 24 }, {
+              opacity: 1, y: 0, duration: 0.85, stagger: 0.14, ease: 'power3.out',
+              scrollTrigger: { trigger: contact, start: 'top 80%', once: true }
+            });
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initContactFooter);
+      } else {
+        initContactFooter();
+      }
+    })();
+
+    // PHASE 09: GLOBAL SCROLLTRIGGER CALIBRATION AFTER INTRO & ASSETS LOAD
+    (function () {
+      function refreshScrollTriggers() {
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      }
+      window.addEventListener('portfolio:ready', function () {
+        setTimeout(refreshScrollTriggers, 60);
+      });
+      window.addEventListener('load', refreshScrollTriggers, { once: true });
     })();
 
   </script>
