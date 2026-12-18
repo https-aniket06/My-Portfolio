@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates &amp; Credentials &mdash; Aniket Parida</title>
+  <meta name="description" content="Verified certificates, technical workshops, and credentials earned by Aniket Parida.">
+  <meta name="theme-color" content="#07060d">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07060d;
+      --surface: rgba(18, 15, 30, 0.72);
+      --border: rgba(167, 139, 250, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #f6f5fa;
+      --text-dim: #a9a4bd;
+      --text-faint: #756f8c;
+      --purple: #9d6cff;
+      --purple-soft: rgba(157, 108, 255, 0.14);
+      --accent: #ff5a1f;
+      --radius: 16px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 65% 42% at 18% 8%, rgba(139, 92, 246, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 86% 24%, rgba(109, 40, 217, 0.14) 0%, transparent 68%),
+        radial-gradient(ellipse 60% 44% at 50% 92%, rgba(124, 58, 237, 0.1) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Top Bar */
+    .cert-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 18px 0;
+      background: rgba(7, 6, 13, 0.72);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .cert-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    .back-link:hover {
+      border-color: rgba(157, 108, 255, 0.55);
+      background: var(--purple-soft);
+      transform: translateX(-2px);
+    }
+
+    .back-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .cert-count-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbb6ff;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: var(--purple-soft);
+      border: 1px solid rgba(157, 108, 255, 0.3);
+    }
+
+    /* Header */
+    .cert-hero {
+      padding: 58px 0 42px;
+    }
+
+    .cert-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .cert-hero h1 {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cert-hero p {
+      color: var(--text-dim);
+      max-width: 640px;
+      font-size: 16px;
+    }
+
+    /* Grid */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-bottom: 90px;
+    }
+
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(24, 20, 40, 0.78) 0%, rgba(11, 9, 20, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 22px 48px -18px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(157, 108, 255, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 60px -16px rgba(91, 33, 182, 0.35);
+    }
+
+    .cert-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #0d0b16;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-preview img,
+    .cert-preview canvas,
+    .cert-preview iframe.cert-pdf-embed {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cert-preview iframe.cert-pdf-embed {
+      border: none;
+      pointer-events: none;
+      background: #ffffff;
+    }
+
+    .cert-preview canvas.is-ready {
+      background: #ffffff;
+    }
+
+    .cert-card:hover .cert-preview img,
+    .cert-card:hover .cert-preview canvas {
+      transform: scale(1.03);
+    }
+
+    .cert-pdf-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: radial-gradient(circle at 50% 45%, rgba(157, 108, 255, 0.12), transparent 70%);
+    }
+
+    .cert-pdf-fallback.is-hidden {
+      display: none;
+    }
+
+    .cert-type-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(7, 6, 13, 0.78);
+      border: 1px solid rgba(157, 108, 255, 0.32);
+      color: #d8c7ff;
+    }
+
+    .cert-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .cert-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--purple);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cert-date {
+      color: var(--text-faint);
+      white-space: nowrap;
+    }
+
+    .cert-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 6px;
+      flex: 1;
+    }
+
+    .cert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .cert-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cert-btn-view {
+      background: rgba(157, 108, 255, 0.16);
+      border: 1px solid rgba(157, 108, 255, 0.42);
+      color: #efe8ff;
+    }
+
+    .cert-btn-view:hover {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #07060d;
+    }
+
+    .cert-btn-dl {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-dim);
+    }
+
+    .cert-btn-dl:hover {
+      border-color: rgba(255, 90, 31, 0.5);
+      background: rgba(255, 90, 31, 0.12);
+      color: var(--accent);
+    }
+
+    /* Enlarged Viewer Modal */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 4, 10, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      padding: 18px 24px 24px;
+    }
+
+    .cert-modal.is-open {
+      display: flex;
+    }
+
+    .cert-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .cert-modal-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cert-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cert-modal-stage {
+      flex: 1;
+      min-height: 0;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(12, 10, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .cert-modal-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .cert-modal-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #14121f;
+    }
+
+    @media (max-width: 1024px) {
+      .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .cert-hero {
+        padding: 40px 0 30px;
+      }
+
+      .cert-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .cert-modal {
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cert-card,
+      .cert-preview img,
+      .cert-preview canvas {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="cert-topbar">
+    <div class="container cert-topbar-inner">
+      <a href="../index.html" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        <span>Back to Portfolio</span>
+      </a>
+      <span class="cert-count-pill" id="cert-count-pill">32 Verified Credentials</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cert-hero">
+      <span class="cert-eyebrow">// recognition &amp; credentials</span>
+      <h1>Certificates &amp; Achievements</h1>
+      <p>Verified certifications, technical workshops, job simulations, and hackathon recognitions.</p>
+    </section>
+
+    <section class="cert-grid" id="cert-grid" aria-label="Certificates gallery"></section>
+  </main>
+
+  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="cert-modal-bar">
+      <div class="cert-modal-title" id="cert-modal-title">Certificate Preview</div>
+      <div class="cert-modal-actions">
+        <a id="cert-modal-newtab" href="#" target="_blank" rel="noopener noreferrer" class="cert-btn cert-btn-dl">Open Tab</a>
+        <a id="cert-modal-download" href="#" download class="cert-btn cert-btn-dl">Download</a>
+        <button type="button" id="cert-modal-close" class="cert-btn cert-btn-view">Close &times;</button>
+      </div>
+    </div>
+    <div class="cert-modal-stage" id="cert-modal-stage"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var BASE_PATH = '../public/certificates/';
+      var CERTIFICATES = [
+        { file: 'ONE OF THE TOP CODERS _ DRIEMS UNIVERSITY (FROM MSME).jpeg', title: 'One of the Top Coders — DRIEMS University', issuer: 'MSME Initiative / Govt. of Odisha', date: 'Dec 2025', type: 'image' },
+        { file: 'IIT ROORKEE CERTIFICATE.jpg', title: 'AI & ML Technical Workshop', issuer: 'IIT Roorkee', date: 'Feb 2026', type: 'image' },
+        { file: 'IIT BHUBANESWAR CERTIFICATE.pdf', title: 'Technical Workshop Certificate', issuer: 'IIT Bhubaneswar', date: 'Verified', type: 'pdf' },
+        { file: 'DATA SCIENCE INTERN_CERTIFICATE.pdf', title: 'Data Science Internship Certificate', issuer: 'Codtech IT Solutions', date: 'Sep 2025', type: 'pdf' },
+        { file: 'DRIEMS INTERNAL HACKATHON.jpeg', title: 'DRIEMS Internal Hackathon', issuer: 'DRIEMS University', date: 'Verified', type: 'image' },
+        { file: 'AI Engineer-Certificate.pdf', title: 'AI Engineer Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'Frontend Development-Certificate.pdf', title: 'Frontend Development Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'Aniket_Parida_Certificate_Generative_AI.pdf', title: 'Generative AI Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'Software Engineering Job Simulation.pdf', title: 'Software Engineering Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
+        { file: "FORAGE'S_Data_Analytics_Job_Simulation_ANIKET_PARIDA.pdf", title: 'Data Analytics Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
+        { file: "FORAGE'S_Cybersecurity_Job_Simulation_ANIKET_PARIDA.pdf", title: 'Cybersecurity Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
+        { file: 'Cybersecurity Analyst Job Simulation_Aniket Parida.pdf', title: 'Cybersecurity Analyst Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
+        { file: 'JavaScriptEssentials1Update20250625-27-prdssw.pdf', title: 'JavaScript Essentials 1', issuer: 'Cisco Networking Academy', date: 'Jun 2025', type: 'pdf' },
+        { file: 'javascript-essentials-1.png', title: 'JavaScript Essentials 1 (Badge)', issuer: 'Cisco Networking Academy', date: 'Jun 2025', type: 'image' },
+        { file: 'HP_CERTIFICATE.pdf', title: 'HP LIFE Certificate', issuer: 'HP Foundation', date: 'Verified', type: 'pdf' },
+        { file: 'Be10X_AI Tools Workshop.pdf', title: 'AI Tools Workshop', issuer: 'Be10X', date: 'Verified', type: 'pdf' },
+        { file: 'Introduction to AI&ML _ Analytics Vidya.pdf', title: 'Introduction to AI & ML', issuer: 'Analytics Vidhya', date: 'Verified', type: 'pdf' },
+        { file: 'Excel Automation using chatgpt_certificate.pdf', title: 'Excel Automation using ChatGPT', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'Practical Machine Learning with BigQuery on Google Cloud.png', title: 'Practical Machine Learning with BigQuery on Google Cloud', issuer: 'Google Cloud / Course', date: 'Verified', type: 'image' },
+        { file: 'Building Neural Networks_ A Step-by-Step Guide.png', title: 'Building Neural Networks: A Step-by-Step Guide', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'CNNs in Python_ From Theory to Practice.png', title: 'CNNs in Python: From Theory to Practice', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'Course Pathway Evaluation_ Real-World Machine Learning.png', title: 'Course Pathway Evaluation: Real-World Machine Learning', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'Data Analysis Made Easy_ A Python Guide_L&T.png', title: 'Data Analysis Made Easy: A Python Guide', issuer: 'L&T EduTech', date: 'Verified', type: 'image' },
+        { file: 'Learning Data Analysis Through Projects_ A Python Tutorial_L&T.png', title: 'Learning Data Analysis Through Projects: A Python Tutorial', issuer: 'L&T EduTech', date: 'Verified', type: 'image' },
+        { file: 'Machine Learning Basics_ A Python Tutorial with Scikit-Learn and StatsModels.png', title: 'Machine Learning Basics: Scikit-Learn & StatsModels', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'Scikit-Learn and StatsModels_ A Machine Learning Toolkit.png', title: 'Scikit-Learn and StatsModels: A Machine Learning Toolkit', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'Understanding Machine Learning_ Statistics and Regression in Python.png', title: 'Understanding Machine Learning: Statistics & Regression in Python', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'Mastering Power BI_ A Complete Guide.png', title: 'Mastering Power BI: A Complete Guide', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'PYTHON_COMPLETION.pdf', title: 'Python Completion Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'PYTHON_FOR_DATA_SCIENCE_COMPLETION.pdf', title: 'Python for Data Science Completion', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'C++_COMPLETION.pdf', title: 'C++ Completion Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'COMPUTER_ARCHITECT_COMPLETION.pdf', title: 'Computer Architecture Completion', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' }
+      ];
+
+      var grid = document.getElementById('cert-grid');
+      var modal = document.getElementById('cert-modal');
+      var modalTitle = document.getElementById('cert-modal-title');
+      var modalStage = document.getElementById('cert-modal-stage');
+      var modalDl = document.getElementById('cert-modal-download');
+      var modalNewTab = document.getElementById('cert-modal-newtab');
+      var modalClose = document.getElementById('cert-modal-close');
+
+      if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      function fileUrl(name) {
+        return BASE_PATH + encodeURIComponent(name);
+      }
+
+      function openViewer(cert) {
+        var url = fileUrl(cert.file);
+        modalTitle.textContent = cert.title;
+        modalDl.href = url;
+        modalDl.setAttribute('download', cert.file);
+        modalNewTab.href = url;
+        modalStage.innerHTML = '';
+
+        if (cert.type === 'pdf') {
+          var iframe = document.createElement('iframe');
+          iframe.src = url + '#view=FitH';
+          iframe.title = cert.title;
+          modalStage.appendChild(iframe);
+        } else {
+          var img = document.createElement('img');
+          img.src = url;
+          img.alt = cert.title;
+          modalStage.appendChild(img);
+        }
+
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeViewer() {
+        modal.classList.remove('is-open');
+        modalStage.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeViewer);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeViewer();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeViewer();
+      });
+
+      var CMAP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/';
+
+      function renderPdfWithOptions(url, disableWorker) {
+        return pdfjsLib.getDocument({
+          url: url,
+          cMapUrl: CMAP_URL,
+          cMapPacked: true,
+          disableWorker: !!disableWorker
+        }).promise;
+      }
+
+      function renderPdfFallbackEmbed(canvas, url, fallback) {
+        var preview = canvas.parentElement;
+        if (!preview) return;
+        var iframe = document.createElement('iframe');
+        iframe.className = 'cert-pdf-embed';
+        iframe.src = url + '#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0';
+        iframe.setAttribute('tabindex', '-1');
+        iframe.setAttribute('loading', 'lazy');
+        iframe.setAttribute('title', canvas.getAttribute('aria-label') || 'PDF preview');
+        iframe.onload = function () {
+          if (fallback) fallback.classList.add('is-hidden');
+        };
+        iframe.onerror = function () {
+          if (fallback) fallback.innerHTML = '<span>Preview unavailable — use View</span>';
+        };
+        canvas.style.display = 'none';
+        preview.insertBefore(iframe, fallback || null);
+      }
+
+      function renderPdfPreview(canvas) {
+        var url = canvas.getAttribute('data-pdf-url');
+        var fallback = canvas.parentElement ? canvas.parentElement.querySelector('.cert-pdf-fallback') : null;
+
+        if (typeof pdfjsLib === 'undefined') {
+          renderPdfFallbackEmbed(canvas, url, fallback);
+          return;
+        }
+
+        var isFileOrigin = window.location.protocol === 'file:';
+        renderPdfWithOptions(url, isFileOrigin).catch(function () {
+          if (isFileOrigin) throw new Error('PDF.js blocked on file://');
+          return renderPdfWithOptions(url, true);
+        }).then(function (pdf) {
+          return pdf.getPage(1);
+        }).then(function (page) {
+          var viewport = page.getViewport({ scale: 1.2 });
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          return page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        }).then(function () {
+          canvas.classList.add('is-ready');
+          if (fallback) fallback.classList.add('is-hidden');
+        }).catch(function () {
+          renderPdfFallbackEmbed(canvas, url, fallback);
+        });
+      }
+
+      var pdfObserver = null;
+      if ('IntersectionObserver' in window) {
+        pdfObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var canvas = entry.target;
+            pdfObserver.unobserve(canvas);
+            renderPdfPreview(canvas);
+          });
+        }, { rootMargin: '200px' });
+      }
+
+      CERTIFICATES.forEach(function (cert) {
+        var url = fileUrl(cert.file);
+        var card = document.createElement('article');
+        card.className = 'cert-card';
+
+        var preview = document.createElement('div');
+        preview.className = 'cert-preview';
+
+        if (cert.type === 'pdf') {
+          var canvas = document.createElement('canvas');
+          canvas.setAttribute('data-pdf-url', url);
+          canvas.setAttribute('aria-label', cert.title + ' preview');
+          preview.appendChild(canvas);
+
+          var fb = document.createElement('div');
+          fb.className = 'cert-pdf-fallback';
+          fb.innerHTML = '<span>Loading preview...</span>';
+          preview.appendChild(fb);
+
+          if (pdfObserver) {
+            pdfObserver.observe(canvas);
+          } else {
+            renderPdfPreview(canvas);
+          }
+        } else {
+          var img = document.createElement('img');
+          img.src = url;
+          img.alt = cert.title;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          preview.appendChild(img);
+        }
+
+        var badge = document.createElement('span');
+        badge.className = 'cert-type-badge';
+        badge.textContent = cert.file.split('.').pop().toUpperCase();
+        preview.appendChild(badge);
+
+        var body = document.createElement('div');
+        body.className = 'cert-body';
+        body.innerHTML =
+          '<div class="cert-meta"><span>' + cert.issuer + '</span><span class="cert-date">' + cert.date + '</span></div>' +
+          '<h2 class="cert-title">' + cert.title + '</h2>';
+
+        var actions = document.createElement('div');
+        actions.className = 'cert-actions';
+
+        var viewBtn = document.createElement('a');
+        viewBtn.className = 'cert-btn cert-btn-view';
+        viewBtn.href = url;
+        viewBtn.target = '_blank';
+        viewBtn.rel = 'noopener noreferrer';
+        viewBtn.textContent = 'View';
+
+        var dlLink = document.createElement('a');
+        dlLink.className = 'cert-btn cert-btn-dl';
+        dlLink.href = url;
+        dlLink.setAttribute('download', cert.file);
+        dlLink.textContent = 'Download';
+
+        actions.appendChild(viewBtn);
+        actions.appendChild(dlLink);
+        body.appendChild(actions);
+
+        card.appendChild(preview);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+
+</html>
