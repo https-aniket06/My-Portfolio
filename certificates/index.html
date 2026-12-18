@@ -369,6 +369,11 @@
       background: #ffffff;
     }
 
+    .cert-preview canvas.is-highres {
+      object-fit: contain;
+      background: #ffffff;
+    }
+
     .cert-card:hover .cert-preview img,
     .cert-card:hover .cert-preview canvas {
       transform: scale(1.03);
@@ -632,7 +637,7 @@
           </svg>
           <span>Back to Portfolio</span>
         </a>
-        <span class="cert-count-pill" id="cert-count-pill">32 Verified Credentials</span>
+        <span class="cert-count-pill" id="cert-count-pill">37 Verified Credentials</span>
       </div>
     </header>
 
@@ -642,7 +647,7 @@
         <h1>Certificates &amp; Achievements</h1>
         <p>Verified certifications, technical workshops, job simulations, and hackathon recognitions.</p>
         <div class="cert-filters" role="tablist" aria-label="Filter certificates">
-          <button type="button" class="cert-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (32)</button>
+          <button type="button" class="cert-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (37)</button>
         </div>
       </section>
 
@@ -680,15 +685,18 @@
         { file: 'AI Engineer-Certificate.pdf', title: 'AI Engineer Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
         { file: 'Frontend Development-Certificate.pdf', title: 'Frontend Development Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
         { file: 'Aniket_Parida_Certificate_Generative_AI.pdf', title: 'Generative AI Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'NeuroHACK_Shaastra_2026_IIT_Madras.pdf', title: 'NeuroHACK — Shaastra 2026', issuer: 'IIT Madras', date: '2026', type: 'pdf', highRes: true },
         { file: 'Software Engineering Job Simulation.pdf', title: 'Software Engineering Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
         { file: "FORAGE'S_Data_Analytics_Job_Simulation_ANIKET_PARIDA.pdf", title: 'Data Analytics Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
         { file: "FORAGE'S_Cybersecurity_Job_Simulation_ANIKET_PARIDA.pdf", title: 'Cybersecurity Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
         { file: 'Cybersecurity Analyst Job Simulation_Aniket Parida.pdf', title: 'Cybersecurity Analyst Job Simulation', issuer: 'Forage', date: 'Verified', type: 'pdf' },
+        { file: 'Web_Hackathon_Challenge_IIT_Bhubaneswar.pdf', title: 'Web Hackathon Challenge', issuer: 'IIT Bhubaneswar', date: 'Verified', type: 'pdf', highRes: true },
         { file: 'JavaScriptEssentials1Update20250625-27-prdssw.pdf', title: 'JavaScript Essentials 1', issuer: 'Cisco Networking Academy', date: 'Jun 2025', type: 'pdf' },
         { file: 'javascript-essentials-1.png', title: 'JavaScript Essentials 1 (Badge)', issuer: 'Cisco Networking Academy', date: 'Jun 2025', type: 'image' },
         { file: 'HP_CERTIFICATE.pdf', title: 'HP LIFE Certificate', issuer: 'HP Foundation', date: 'Verified', type: 'pdf' },
         { file: 'Be10X_AI Tools Workshop.pdf', title: 'AI Tools Workshop', issuer: 'Be10X', date: 'Verified', type: 'pdf' },
         { file: 'Introduction to AI&ML _ Analytics Vidya.pdf', title: 'Introduction to AI & ML', issuer: 'Analytics Vidhya', date: 'Verified', type: 'pdf' },
+        { file: 'AI_for_Quality_Hackathon_IFQM_2025.pdf', title: "'AI for Quality' Hackathon — IFQM Conclave", issuer: 'IFQM / BMU', date: '2025', type: 'pdf', highRes: true },
         { file: 'Excel Automation using chatgpt_certificate.pdf', title: 'Excel Automation using ChatGPT', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
         { file: 'Practical Machine Learning with BigQuery on Google Cloud.png', title: 'Practical Machine Learning with BigQuery on Google Cloud', issuer: 'Google Cloud / Course', date: 'Verified', type: 'image' },
         { file: 'Building Neural Networks_ A Step-by-Step Guide.png', title: 'Building Neural Networks: A Step-by-Step Guide', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
@@ -698,11 +706,13 @@
         { file: 'Learning Data Analysis Through Projects_ A Python Tutorial_L&T.png', title: 'Learning Data Analysis Through Projects: A Python Tutorial', issuer: 'L&T EduTech', date: 'Verified', type: 'image' },
         { file: 'Machine Learning Basics_ A Python Tutorial with Scikit-Learn and StatsModels.png', title: 'Machine Learning Basics: Scikit-Learn & StatsModels', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
         { file: 'Scikit-Learn and StatsModels_ A Machine Learning Toolkit.png', title: 'Scikit-Learn and StatsModels: A Machine Learning Toolkit', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
+        { file: 'TechNova_Igniting_Brilliance_S3_ESSPL.pdf', title: 'TechNova: Igniting Brilliance (Season 3)', issuer: 'Enterprise System Solutions Pvt. Ltd.', date: 'Verified', type: 'pdf', highRes: true },
         { file: 'Understanding Machine Learning_ Statistics and Regression in Python.png', title: 'Understanding Machine Learning: Statistics & Regression in Python', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
         { file: 'Mastering Power BI_ A Complete Guide.png', title: 'Mastering Power BI: A Complete Guide', issuer: 'Verified Credential', date: 'Verified', type: 'image' },
         { file: 'PYTHON_COMPLETION.pdf', title: 'Python Completion Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
         { file: 'PYTHON_FOR_DATA_SCIENCE_COMPLETION.pdf', title: 'Python for Data Science Completion', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
         { file: 'C++_COMPLETION.pdf', title: 'C++ Completion Certificate', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' },
+        { file: 'HackIIITD_ESYA26_IIIT_Delhi.pdf', title: "HackIIITD — ESYA'26", issuer: 'IIIT Delhi', date: '2026', type: 'pdf', highRes: true },
         { file: 'COMPUTER_ARCHITECT_COMPLETION.pdf', title: 'Computer Architecture Completion', issuer: 'Verified Credential', date: 'Verified', type: 'pdf' }
       ];
 
@@ -806,10 +816,19 @@
         }).then(function (pdf) {
           return pdf.getPage(1);
         }).then(function (page) {
-          var viewport = page.getViewport({ scale: 1.2 });
+          var isHighRes = canvas.getAttribute('data-pdf-highres') === 'true';
+          var renderScale = 1.2;
+          if (isHighRes) {
+            var baseViewport = page.getViewport({ scale: 1 });
+            var targetWidth = Math.min(1800, 1400 * Math.min(window.devicePixelRatio || 1, 1.5));
+            renderScale = Math.max(2.4, Math.min(4.0, targetWidth / Math.max(1, baseViewport.width)));
+          }
+          var viewport = page.getViewport({ scale: renderScale });
           canvas.width = viewport.width;
           canvas.height = viewport.height;
           var ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           return page.render({ canvasContext: ctx, viewport: viewport }).promise;
@@ -844,6 +863,10 @@
         if (cert.type === 'pdf') {
           var canvas = document.createElement('canvas');
           canvas.setAttribute('data-pdf-url', url);
+          if (cert.highRes) {
+            canvas.setAttribute('data-pdf-highres', 'true');
+            canvas.classList.add('is-highres');
+          }
           canvas.setAttribute('aria-label', cert.title + ' preview');
           preview.appendChild(canvas);
 
