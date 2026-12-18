@@ -50,13 +50,46 @@
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      background-image:
-        radial-gradient(ellipse 65% 42% at 18% 8%, rgba(139, 92, 246, 0.16) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 40% at 86% 24%, rgba(109, 40, 217, 0.14) 0%, transparent 68%),
-        radial-gradient(ellipse 60% 44% at 50% 92%, rgba(124, 58, 237, 0.1) 0%, transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* 3D WebGL Atmosphere + Atmospheric Depth Layers */
+    #cert-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #cert-bg-canvas.is-ready {
+      opacity: 1;
+    }
+
+    .cert-ambient-layers {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 45% at 15% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 38% at 88% 22%, rgba(255, 90, 31, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 95%, rgba(109, 40, 217, 0.12) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.014) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    .cert-shell {
+      position: relative;
+      z-index: 2;
     }
 
     a {
@@ -145,27 +178,40 @@
 
     /* Header */
     .cert-hero {
-      padding: 58px 0 42px;
+      padding: 64px 0 38px;
     }
 
     .cert-eyebrow {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--purple);
-      margin-bottom: 12px;
-      display: block;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
     }
 
     .cert-hero h1 {
       font-family: 'Archivo', sans-serif;
-      font-size: clamp(32px, 5vw, 56px);
+      font-size: clamp(34px, 5.2vw, 58px);
       font-weight: 900;
       line-height: 1.02;
       letter-spacing: -0.025em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #e4dcff 55%, #b99dff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .cert-hero p {
@@ -174,29 +220,119 @@
       font-size: 16px;
     }
 
+    .cert-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 26px;
+      padding: 5px;
+      border-radius: 100px;
+      background: rgba(16, 13, 28, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .cert-filter-btn {
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cert-filter-btn:hover {
+      color: var(--text);
+    }
+
+    .cert-filter-btn.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(157, 108, 255, 0.34), rgba(109, 40, 217, 0.28));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 14px rgba(109, 40, 217, 0.28);
+    }
+
     /* Grid */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      padding-bottom: 90px;
+      gap: 26px;
+      padding-bottom: 96px;
+      perspective: 1400px;
     }
 
     .cert-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       border-radius: var(--radius);
-      background: linear-gradient(160deg, rgba(24, 20, 40, 0.78) 0%, rgba(11, 9, 20, 0.94) 100%);
+      background: linear-gradient(155deg, rgba(28, 23, 46, 0.66) 0%, rgba(11, 9, 20, 0.88) 100%);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 22px 48px -18px rgba(0, 0, 0, 0.85);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 24px 50px -20px rgba(0, 0, 0, 0.9);
       overflow: hidden;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(180, 148, 255, 0.16),
+        rgba(255, 90, 31, 0.06) 35%,
+        transparent 68%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    .cert-card::after {
+      content: '';
+      position: absolute;
+      inset: -40% -60%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(
+        112deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.09) 48%,
+        rgba(255, 255, 255, 0.02) 53%,
+        transparent 62%
+      );
+      transform: translateX(-65%);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .cert-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(157, 108, 255, 0.48);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 60px -16px rgba(91, 33, 182, 0.35);
+      border-color: rgba(167, 139, 250, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 32px 68px -18px rgba(76, 29, 149, 0.42),
+        0 0 0 1px rgba(157, 108, 255, 0.14);
+    }
+
+    .cert-card:hover::before {
+      opacity: 1;
+    }
+
+    .cert-card:hover::after {
+      transform: translateX(65%);
+    }
+
+    .cert-card.is-hidden-filter {
+      display: none;
     }
 
     .cert-preview {
@@ -209,6 +345,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     .cert-preview img,
@@ -359,16 +496,22 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(5, 4, 10, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: none;
+      background: rgba(5, 4, 10, 0.86);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      display: flex;
       flex-direction: column;
       padding: 18px 24px 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
     }
 
     .cert-modal.is-open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .cert-modal-bar {
@@ -379,6 +522,12 @@
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-wrap: wrap;
+      transform: translateY(-8px);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cert-modal.is-open .cert-modal-bar {
+      transform: translateY(0);
     }
 
     .cert-modal-title {
@@ -402,10 +551,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
-      background: rgba(12, 10, 22, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      background: rgba(12, 10, 22, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
       overflow: hidden;
+      transform: scale(0.96);
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cert-modal.is-open .cert-modal-stage {
+      transform: scale(1);
     }
 
     .cert-modal-stage img {
@@ -448,8 +604,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .cert-card,
+      .cert-card::before,
+      .cert-card::after,
       .cert-preview img,
-      .cert-preview canvas {
+      .cert-preview canvas,
+      .cert-modal,
+      .cert-modal-bar,
+      .cert-modal-stage,
+      #cert-bg-canvas {
         transition: none !important;
         transform: none !important;
       }
@@ -458,27 +620,35 @@
 </head>
 
 <body>
-  <header class="cert-topbar">
-    <div class="container cert-topbar-inner">
-      <a href="../index.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5M12 19l-7-7 7-7" />
-        </svg>
-        <span>Back to Portfolio</span>
-      </a>
-      <span class="cert-count-pill" id="cert-count-pill">32 Verified Credentials</span>
-    </div>
-  </header>
+  <canvas id="cert-bg-canvas" aria-hidden="true"></canvas>
+  <div class="cert-ambient-layers" aria-hidden="true"></div>
 
-  <main class="container">
-    <section class="cert-hero">
-      <span class="cert-eyebrow">// recognition &amp; credentials</span>
-      <h1>Certificates &amp; Achievements</h1>
-      <p>Verified certifications, technical workshops, job simulations, and hackathon recognitions.</p>
-    </section>
+  <div class="cert-shell">
+    <header class="cert-topbar">
+      <div class="container cert-topbar-inner">
+        <a href="../index.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to Portfolio</span>
+        </a>
+        <span class="cert-count-pill" id="cert-count-pill">32 Verified Credentials</span>
+      </div>
+    </header>
 
-    <section class="cert-grid" id="cert-grid" aria-label="Certificates gallery"></section>
-  </main>
+    <main class="container">
+      <section class="cert-hero">
+        <span class="cert-eyebrow">recognition &amp; credentials</span>
+        <h1>Certificates &amp; Achievements</h1>
+        <p>Verified certifications, technical workshops, job simulations, and hackathon recognitions.</p>
+        <div class="cert-filters" role="tablist" aria-label="Filter certificates">
+          <button type="button" class="cert-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (32)</button>
+        </div>
+      </section>
+
+      <section class="cert-grid" id="cert-grid" aria-label="Certificates gallery"></section>
+    </main>
+  </div>
 
   <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
     <div class="cert-modal-bar">
@@ -492,6 +662,9 @@
     <div class="cert-modal-stage" id="cert-modal-stage"></div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     (function () {
@@ -713,6 +886,15 @@
         viewBtn.target = '_blank';
         viewBtn.rel = 'noopener noreferrer';
         viewBtn.textContent = 'View';
+        viewBtn.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          openCertModal(cert, url, viewBtn);
+        });
+
+        preview.addEventListener('click', function () {
+          openCertModal(cert, url, viewBtn);
+        });
 
         var dlLink = document.createElement('a');
         dlLink.className = 'cert-btn cert-btn-dl';
@@ -724,10 +906,343 @@
         actions.appendChild(dlLink);
         body.appendChild(actions);
 
+        card.dataset.certType = cert.type;
         card.appendChild(preview);
         card.appendChild(body);
         grid.appendChild(card);
+
+        attachCardTilt(card);
       });
+
+      var modal = document.getElementById('cert-modal');
+      var modalTitle = document.getElementById('cert-modal-title');
+      var modalStage = document.getElementById('cert-modal-stage');
+      var modalNewTab = document.getElementById('cert-modal-newtab');
+      var modalDownload = document.getElementById('cert-modal-download');
+      var modalClose = document.getElementById('cert-modal-close');
+      var lastFocusedTrigger = null;
+
+      function openCertModal(cert, url, triggerEl) {
+        if (!modal || !modalStage) return;
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        modalTitle.textContent = cert.title;
+        modalNewTab.href = url;
+        modalDownload.href = url;
+        modalDownload.setAttribute('download', cert.file);
+        modalStage.innerHTML = '';
+
+        if (cert.type === 'pdf') {
+          var frame = document.createElement('iframe');
+          frame.src = url + '#view=FitH';
+          frame.title = cert.title;
+          modalStage.appendChild(frame);
+        } else {
+          var fullImg = document.createElement('img');
+          fullImg.src = url;
+          fullImg.alt = cert.title;
+          modalStage.appendChild(fullImg);
+        }
+
+        document.body.classList.add('modal-open');
+        modal.classList.add('is-open');
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeCertModal() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+        setTimeout(function () {
+          if (!modal.classList.contains('is-open') && modalStage) {
+            modalStage.innerHTML = '';
+          }
+        }, 280);
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+        }
+      }
+
+      if (modalClose) {
+        modalClose.addEventListener('click', closeCertModal);
+      }
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeCertModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeCertModal();
+      });
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      function attachCardTilt(card) {
+        if (prefersReducedMotion || !hasFinePointer) return;
+        var rect = null;
+        var rafId = 0;
+        var targetX = 0;
+        var targetY = 0;
+        var currentX = 0;
+        var currentY = 0;
+        var hovering = false;
+
+        function updateTilt() {
+          currentX += (targetX - currentX) * 0.14;
+          currentY += (targetY - currentY) * 0.14;
+          var lift = hovering ? -4 : 0;
+          card.style.transform =
+            'perspective(1000px) translateY(' + lift + 'px) rotateX(' + currentX.toFixed(2) + 'deg) rotateY(' + currentY.toFixed(2) + 'deg)';
+          if (hovering || Math.abs(currentX) > 0.04 || Math.abs(currentY) > 0.04) {
+            rafId = requestAnimationFrame(updateTilt);
+          } else {
+            card.style.transform = '';
+            rafId = 0;
+          }
+        }
+
+        card.addEventListener('mouseenter', function () {
+          rect = card.getBoundingClientRect();
+          hovering = true;
+          if (!rafId) rafId = requestAnimationFrame(updateTilt);
+        });
+
+        card.addEventListener('mousemove', function (e) {
+          if (!rect) rect = card.getBoundingClientRect();
+          var px = (e.clientX - rect.left) / rect.width;
+          var py = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          targetX = (0.5 - py) * 7.5;
+          targetY = (px - 0.5) * 9;
+        });
+
+        card.addEventListener('mouseleave', function () {
+          hovering = false;
+          targetX = 0;
+          targetY = 0;
+          rect = null;
+          if (!rafId) rafId = requestAnimationFrame(updateTilt);
+        });
+      }
+
+      var countPill = document.getElementById('cert-count-pill');
+      var filterBtns = document.querySelectorAll('.cert-filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          var visibleCount = 0;
+          var cards = grid.querySelectorAll('.cert-card');
+          cards.forEach(function (card) {
+            var show = filter === 'all' || card.dataset.certType === filter;
+            card.classList.toggle('is-hidden-filter', !show);
+            if (show) visibleCount++;
+          });
+          if (countPill) {
+            countPill.textContent = visibleCount + ' Verified Credential' + (visibleCount === 1 ? '' : 's');
+          }
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+          }
+        });
+      });
+
+      function initEntranceAnimations() {
+        if (prefersReducedMotion || typeof gsap === 'undefined') return;
+        gsap.from('.cert-eyebrow, .cert-hero h1, .cert-hero p, .cert-filters', {
+          y: 22,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          var allCards = Array.prototype.slice.call(grid.querySelectorAll('.cert-card'));
+          gsap.set(allCards, { opacity: 0, y: 26, scale: 0.97 });
+          ScrollTrigger.batch(allCards, {
+            start: 'top 92%',
+            once: true,
+            onEnter: function (batch) {
+              gsap.to(batch, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.65,
+                stagger: 0.06,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity'
+              });
+            }
+          });
+        }
+      }
+
+      function initArchive3DBackground() {
+        var bgCanvas = document.getElementById('cert-bg-canvas');
+        if (!bgCanvas || typeof THREE === 'undefined') return;
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: bgCanvas,
+            alpha: true,
+            antialias: window.innerWidth > 768,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          return;
+        }
+
+        var isMobile = window.innerWidth < 768;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        var scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x07060d, 0.042);
+
+        var camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 60);
+        camera.position.set(0, 0, 12);
+
+        var ambient = new THREE.AmbientLight(0x4c1d95, 0.85);
+        scene.add(ambient);
+
+        var violetLight = new THREE.PointLight(0x9d6cff, 2.2, 36);
+        violetLight.position.set(-6, 5, 8);
+        scene.add(violetLight);
+
+        var amberLight = new THREE.PointLight(0xff5a1f, 1.35, 32);
+        amberLight.position.set(7, -4, 7);
+        scene.add(amberLight);
+
+        var archiveGroup = new THREE.Group();
+        scene.add(archiveGroup);
+
+        var plateCount = isMobile ? 5 : 9;
+        var plates = [];
+        var glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0x161129,
+          metalness: 0.25,
+          roughness: 0.22,
+          transparent: true,
+          opacity: 0.42,
+          side: THREE.DoubleSide
+        });
+        var edgeMat = new THREE.LineBasicMaterial({
+          color: 0x9d6cff,
+          transparent: true,
+          opacity: 0.24
+        });
+        var warmEdgeMat = new THREE.LineBasicMaterial({
+          color: 0xff7a45,
+          transparent: true,
+          opacity: 0.18
+        });
+
+        for (var i = 0; i < plateCount; i++) {
+          var w = 2.4 + (i % 3) * 0.75;
+          var h = w * 0.68;
+          var geo = new THREE.PlaneGeometry(w, h);
+          var mesh = new THREE.Mesh(geo, glassMat);
+          var edges = new THREE.EdgesGeometry(geo);
+          var line = new THREE.LineSegments(edges, i % 4 === 0 ? warmEdgeMat : edgeMat);
+          mesh.add(line);
+
+          var angle = (i / plateCount) * Math.PI * 2;
+          var spreadX = Math.cos(angle) * (4.5 + (i % 3) * 2.1);
+          var spreadY = Math.sin(angle) * (2.8 + (i % 2) * 1.9);
+          var depthZ = -4 - (i % 4) * 3.4;
+
+          mesh.position.set(spreadX, spreadY, depthZ);
+          mesh.rotation.set(
+            ((i % 3) - 1) * 0.22,
+            ((i % 4) - 1.5) * 0.26,
+            ((i % 2) - 0.5) * 0.12
+          );
+
+          archiveGroup.add(mesh);
+          plates.push({
+            mesh: mesh,
+            baseX: spreadX,
+            baseY: spreadY,
+            baseRx: mesh.rotation.x,
+            baseRy: mesh.rotation.y,
+            speed: 0.22 + (i % 4) * 0.08,
+            phase: i * 1.17
+          });
+        }
+
+        var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+        if (!prefersReducedMotion && hasFinePointer) {
+          window.addEventListener('pointermove', function (e) {
+            pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+            pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+          }, { passive: true });
+        }
+
+        window.addEventListener('resize', function () {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        var clock = new THREE.Clock();
+        var animFrameId = 0;
+        var isPaused = false;
+
+        function renderFrame() {
+          var t = clock.getElapsedTime();
+          pointer.x += (pointer.tx - pointer.x) * 0.045;
+          pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+          archiveGroup.rotation.y = pointer.x * 0.14;
+          archiveGroup.rotation.x = -pointer.y * 0.09;
+          camera.position.x = pointer.x * 0.55;
+          camera.position.y = -pointer.y * 0.35;
+
+          for (var j = 0; j < plates.length; j++) {
+            var p = plates[j];
+            p.mesh.position.y = p.baseY + Math.sin(t * p.speed + p.phase) * 0.32;
+            p.mesh.rotation.x = p.baseRx + Math.sin(t * p.speed * 0.7 + p.phase) * 0.08;
+            p.mesh.rotation.y = p.baseRy + Math.cos(t * p.speed * 0.6 + p.phase) * 0.1;
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        function animate() {
+          if (isPaused) return;
+          renderFrame();
+          animFrameId = requestAnimationFrame(animate);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            isPaused = true;
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+          } else if (!prefersReducedMotion) {
+            isPaused = false;
+            clock.getDelta();
+            animFrameId = requestAnimationFrame(animate);
+          }
+        });
+
+        renderFrame();
+        bgCanvas.classList.add('is-ready');
+        if (!prefersReducedMotion) {
+          animFrameId = requestAnimationFrame(animate);
+        }
+      }
+
+      initArchive3DBackground();
+      initEntranceAnimations();
     })();
   </script>
 </body>
